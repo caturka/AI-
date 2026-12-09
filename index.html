@@ -1,58 +1,119 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>👑 King AI</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<title>King AI - Asisten Pribadi</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0}
-body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:#E2E8F0;display:flex;justify-content:center;align-items:center;min-height:100dvh;padding:12px}
-.app{width:100%;max-width:400px;height:92dvh;max-height:680px;background:#F8FAFC;display:flex;flex-direction:column;border-radius:28px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.15)}
-header{padding:18px;text-align:center;background:#FFFFFF;color:#0F172A;cursor:pointer;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #E2E8F0}
-header b{font-size:20px;font-weight:600;letter-spacing:-0.3px}
-header .tombol{font-size:18px;cursor:pointer;background:none;border:none}
-#chat{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:18px;background:linear-gradient(rgba(248,250,252,0.55),rgba(248,250,252,0.55)),url('IMG-20261210-WA9422.jpg') center/cover no-repeat}
-.msg{max-width:90%;font-family:'Inter',system-ui,sans-serif;font-size:15.5px;line-height:1.65;letter-spacing:-0.1px;white-space:pre-wrap;word-break:break-word}
-.me{background:#2563EB;color:#fff;margin-left:auto;padding:12px 16px;border-radius:18px}
-.ai{background:transparent;color:#0F172A;padding:2px 4px}
-.msg img{width:100%;border-radius:12px;margin-top:8px}
-.msg a{color:#2563EB;font-weight:500}
-.jam{display:block;font-size:11px;opacity:0.6;margin-top:6px;text-align:right;font-weight:400}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#E8EBEF;--card:#FFFFFF;--text:#0F172A;--muted:#64748B;--line:#E2E8F0;--primary:#0F172A;--primary2:#1E293B;--bubble:#0F172A;--input:#F1F5F9}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);display:flex;justify-content:center;align-items:center;min-height:100dvh;padding:12px}
+.app{width:100%;max-width:420px;height:92dvh;max-height:720px;background:var(--card);display:flex;flex-direction:column;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(15,23,42,.18);border:1px solid var(--line)}
+header{padding:16px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);background:#fff}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo{width:36px;height:36px;border-radius:10px;background:#0F172A;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;letter-spacing:-.5px}
+.brand-text b{display:block;font-size:16px;font-weight:700;letter-spacing:-.3px;line-height:1.1}
+.brand-text span{font-size:11px;color:var(--muted);font-weight:500;letter-spacing:.4px;text-transform:uppercase}
+.head-actions{display:flex;gap:4px;align-items:center}
+.head-btn{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;color:#334155}
+.head-btn:hover{background:#F8FAFC}
+.owner-btn{height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:12.5px;font-weight:600;color:#0F172A}
+#ownerBox{margin:12px 14px 0;padding:16px;background:#F8FAFC;border:1px solid var(--line);border-radius:14px;display:none}
+#ownerBox h3{font-size:14px;font-weight:700;margin-bottom:10px}
+#ownerBox label{font-size:11px;font-weight:700;color:#64748B;letter-spacing:.5px;text-transform:uppercase}
+#ownerBox a{color:#0F172A;font-weight:600;text-decoration:none;font-size:14px}
+#ownerBox .row{margin:6px 0 12px}
+.btn-row{display:flex;gap:8px}
+.btn{padding:9px 12px;border-radius:10px;border:none;cursor:pointer;font-size:13px;font-weight:600}
+.btn-dark{background:#0F172A;color:#fff}
+.btn-light{background:#E2E8F0;color:#0F172A;text-decoration:none}
+#chat{flex:1;overflow:auto;padding:18px 16px;display:flex;flex-direction:column;gap:16px;background:#fff}
+.welcome{padding:18px 0 4px;text-align:left}
+.welcome h2{font-size:20px;font-weight:700;letter-spacing:-.4px;line-height:1.3}
+.welcome p{font-size:13.5px;color:var(--muted);line-height:1.6;margin-top:6px}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{padding:7px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:12.5px;font-weight:500;cursor:pointer;color:#334155}
+.chip:hover{background:#F8FAFC}
+.msg{max-width:88%;font-size:15px;line-height:1.65;letter-spacing:-.1px;white-space:pre-wrap;word-break:break-word}
+.me{background:#0F172A;color:#fff;margin-left:auto;padding:11px 14px;border-radius:16px;border-bottom-right-radius:4px}
+.ai{color:#0F172A;padding:2px 2px}
+.msg img{width:100%;border-radius:12px;margin-bottom:8px;display:block}
+.msg a{color:#0F172A;font-weight:600}
+.me a{color:#fff}
+.jam{display:block;font-size:11px;opacity:.55;margin-top:6px;text-align:right;font-weight:400}
 .ai .jam{text-align:left}
-#form{display:flex;gap:8px;padding:12px;background:#F8FAFC;align-items:center}
-input{flex:1;border:1px solid #E2E8F0;border-radius:22px;padding:11px 16px;outline:none;background:#fff;font-size:15px;min-width:0;font-family:'Inter',sans-serif}
-.icon{width:42px;height:42px;min-width:42px;border-radius:50%;border:1px solid #E2E8F0;background:#fff;font-size:20px;cursor:pointer}
-#send{width:42px;height:42px;min-width:42px;border-radius:50%;background:#2563EB;color:#fff;border:none;font-size:18px;cursor:pointer}
-.app.gelap{background:#0F172A}
-.app.gelap header{background:#1E293B;color:#fff;border-color:#334155}
-.app.gelap #chat{background:linear-gradient(rgba(15,23,42,0.65),rgba(15,23,42,0.65)),url('IMG-20261210-WA9422.jpg') center/cover no-repeat}
-.app.gelap .ai{background:transparent;color:#fff}
-.app.gelap .me{background:#3B82F6;color:#fff}
-.app.gelap #form{background:#0F172A}
-.app.gelap input{background:#1E293B;color:#fff;border-color:#334155}
-.app.gelap .icon{background:#1E293B;color:#fff;border-color:#334155}
-.app.gelap #send{background:#3B82F6;color:#fff}
+#form{display:flex;gap:8px;padding:12px 14px;background:#fff;border-top:1px solid var(--line);align-items:flex-end}
+.input-wrap{flex:1;background:var(--input);border:1px solid var(--line);border-radius:16px;padding:8px 8px 8px 14px;display:flex;align-items:center;gap:6px}
+.input-wrap input{flex:1;border:none;outline:none;background:transparent;font-size:14.5px;font-family:'Inter',sans-serif;min-width:0;padding:6px 0}
+.icon-btn{width:34px;height:34px;min-width:34px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:18px;color:#334155}
+#send{width:42px;height:42px;min-width:42px;border-radius:12px;background:#0F172A;color:#fff;border:none;font-size:18px;cursor:pointer;font-weight:600}
+#send:disabled{opacity:.5}
+.hint{font-size:11px;color:var(--muted);text-align:center;padding:0 14px 10px;background:#fff}
+.app.gelap{background:#0F172A;border-color:#1E293B}
+.app.gelap header{background:#0F172A;border-color:#1E293B}
+.app.gelap .brand-text b{color:#fff}
+.app.gelap .head-btn,.app.gelap .owner-btn{background:#1E293B;border-color:#334155;color:#fff}
+.app.gelap #ownerBox{background:#1E293B;border-color:#334155;color:#fff}
+.app.gelap #ownerBox a{color:#fff}
+.app.gelap #ownerBox label{color:#94A3B8}
+.app.gelap #chat{background:#0F172A}
+.app.gelap .welcome h2{color:#fff}
+.app.gelap .welcome p{color:#94A3B8}
+.app.gelap .chip{background:#1E293B;border-color:#334155;color:#E2E8F0}
+.app.gelap .msg.ai{color:#F1F5F9}
+.app.gelap .me{background:#fff;color:#0F172A}
+.app.gelap .me a{color:#0F172A}
+.app.gelap #form{background:#0F172A;border-color:#1E293B}
+.app.gelap .input-wrap{background:#1E293B;border-color:#334155}
+.app.gelap .input-wrap input{color:#fff}
+.app.gelap .input-wrap input::placeholder{color:#94A3B8}
+.app.gelap .icon-btn{background:#1E293B;border-color:#334155;color:#fff}
+.app.gelap #send{background:#fff;color:#0F172A}
+.app.gelap .hint{background:#0F172A;color:#94A3B8}
+.app.gelap .logo{background:#fff;color:#0F172A}
+@media(max-width:480px){body{padding:0}.app{height:100dvh;max-height:none;border-radius:0;border:none}}
 </style>
 </head>
 <body>
 <div class="app" id="app">
-<header><b onclick="toggleOwner()">👑 King AI</b><span><button class="tombol" onclick="toggleGelap()" title="Mode Gelap">🌙</button> <button class="tombol" onclick="hapusChat()" title="Hapus Chat">🗑️</button> <span onclick="toggleOwner()" style="font-size:13px">Owner ▾</span></span></header>
-<div id="ownerBox" style="margin:12px 16px 0;padding:12px;background:#fff;border:1px solid #E2E8F0;border-radius:16px;display:none">
-<b style="font-size:14px">👑 Catur K.A - Owner</b><br><br>
-<b style="font-size:13px;color:#2563EB">📸 Instagram:</b><br>
-<a href="https://instagram.com/bangcats.id" target="_blank" style="color:#2563EB;font-weight:600">@bangcats.id</a><br>
-<a href="https://instagram.com/__kerass" target="_blank" style="color:#2563EB;font-weight:600">@__kerass</a><br><br>
-<b style="font-size:13px;color:#2563EB">💳 SeaBank:</b><br>
-<a href="SeaBank://" style="color:#2563EB;font-weight:600">901171568613</a> - Catur Kurnia Adi<br><br>
-<button onclick="salinRek()" style="padding:8px 12px;border:none;border-radius:10px;background:#2563EB;color:#fff;cursor:pointer">Salin Rekening</button>
-<a href="SeaBank://" style="padding:8px 12px;border-radius:10px;background:#E2E8F0;color:#000;text-decoration:none;font-size:13px;display:inline-block">Buka SeaBank →</a>
+<header>
+<div class="brand" onclick="toggleOwner()">
+<div class="logo">K</div>
+<div class="brand-text"><b>King AI</b><span>Asisten Pribadi</span></div>
 </div>
+<div class="head-actions">
+<button class="head-btn" onclick="toggleGelap()" title="Mode Gelap">◐</button>
+<button class="head-btn" onclick="hapusChat()" title="Hapus Chat">⌫</button>
+<button class="owner-btn" onclick="toggleOwner()">Owner ▾</button>
+</div>
+</header>
+
+<div id="ownerBox">
+<h3>Owner</h3>
+<label>Nama</label><div class="row"><b style="font-size:15px">Catur K.A — Catur Kurnia Adi</b></div>
+<label>Instagram</label>
+<div class="row"><a href="https://instagram.com/bangcats.id" target="_blank">@bangcats.id</a><br><a href="https://instagram.com/__kerass" target="_blank">@__kerass</a></div>
+<label>SeaBank</label>
+<div class="row"><a href="SeaBank://">901171568613</a> <span style="color:#64748B;font-size:13px">— Catur Kurnia Adi</span></div>
+<div class="btn-row">
+<button class="btn btn-dark" onclick="salinRek()">Salin Rekening</button>
+<a class="btn btn-light" href="SeaBank://">Buka SeaBank</a>
+</div>
+</div>
+
 <div id="chat"></div>
+<div class="hint">King AI dapat membuat kesalahan. Periksa informasi penting.</div>
 <form id="form">
-<button type="button" class="icon" id="plusBtn">+</button><input type="file" id="file" accept="image/*" hidden>
-<input id="input" placeholder="Tulis pesan..." autocomplete="off"><button id="send" type="submit">↑</button></form>
+<div class="input-wrap">
+<button type="button" class="icon-btn" id="plusBtn" title="Kirim Foto">+</button>
+<input id="input" placeholder="Tanyakan sesuatu..." autocomplete="off">
 </div>
+<input type="file" id="file" accept="image/*" hidden>
+<button id="send" type="submit">↑</button>
+</form>
+</div>
+
 <script>
 const chat=document.getElementById('chat'),input=document.getElementById('input');
 let userNama=localStorage.getItem('nama')||'Bos';
@@ -66,7 +127,15 @@ function buatLink(text){
   if(!text) return '';
   return text.replace(/@([a-zA-Z0-9_.]+)/g, '<a href="https://instagram.com/$1" target="_blank">@$1</a>').replace(/901171568613/g, '<a href="seabank://">901171568613</a>');
 }
-function loadChat(){chat.innerHTML=allChat.length?allChat.map(c=>`<div class="msg ${c.me?'me':'ai'}">${c.img?`<img src="${c.img}"><br>`:''}${buatLink(c.text)}<span class="jam">${c.jam||''}</span></div>`).join(''):`<div class="msg ai">Halo ${userNama}.<span class="jam">${jamSiki()}</span></div>`;chat.scrollTop=9999}
+function loadChat(){
+  if(!allChat.length){
+    chat.innerHTML=`<div class="welcome"><h2>Halo, ${userNama}.<br>Apa yang bisa saya bantu?</h2><p>Saya King AI. Saya bisa membantu menjawab pertanyaan, menulis, menjelaskan foto, memberi saran, dan menemani diskusi Anda.</p><div class="chip-row"><span class="chip" onclick="isiChip('Jelaskan tentang dirimu')">Tentang King AI</span><span class="chip" onclick="isiChip('Buatkan motivasi untuk hari ini')">Motivasi hari ini</span><span class="chip" onclick="isiChip('Bantu saya belajar hal baru')">Belajar hal baru</span></div></div>`;
+    return;
+  }
+  chat.innerHTML=allChat.map(c=>`<div class="msg ${c.me?'me':'ai'}">${c.img?`<img src="${c.img}">`:''}${buatLink(c.text)}<span class="jam">${c.jam||''}</span></div>`).join('');
+  chat.scrollTop=9999;
+}
+function isiChip(t){ input.value=t; document.getElementById('form').requestSubmit(); }
 function simpan(){try{localStorage.setItem('k',JSON.stringify(allChat))}catch(e){}}
 function toggleOwner(){let b=document.getElementById('ownerBox');b.style.display=b.style.display==='none'?'block':'none'}
 function salinRek(){navigator.clipboard.writeText('901171568613');alert('Berhasil disalin!')}
@@ -92,27 +161,42 @@ document.getElementById('plusBtn').onclick=()=>document.getElementById('file').c
 document.getElementById('file').onchange=function(e){
   let f=e.target.files[0];if(!f)return;
   let r=new FileReader();
-  r.onload=function(){ pendingImage=r.result; chat.innerHTML+=`<div class="msg me"><img src="${r.result}"><br>Tolong lihat foto ini!</div>`; input.value='Tolong jelaskan foto ini! Tulis apa yang kamu lihat di foto ini secara detail!'; input.focus(); };
+  r.onload=function(){
+    let img=new Image();
+    img.onload=function(){
+      let canvas=document.createElement('canvas');
+      let max=1024; let w=img.width, h=img.height;
+      if(w>max||h>max){ let ratio=Math.min(max/w, max/h); w=Math.floor(w*ratio); h=Math.floor(h*ratio); }
+      canvas.width=w; canvas.height=h;
+      canvas.getContext('2d').drawImage(img,0,0,w,h);
+      pendingImage=canvas.toDataURL('image/jpeg',0.7);
+      chat.innerHTML+=`<div class="msg me"><img src="${pendingImage}"><br>Tolong lihat foto ini!</div>`;
+      input.value='Tolong jelaskan foto ini secara detail!';
+      input.focus(); chat.scrollTop=9999;
+    };
+    img.src=r.result;
+  };
   r.readAsDataURL(f);
 };
 document.getElementById('form').onsubmit=async e=>{
   e.preventDefault();
   let t=input.value.trim();if(!t&&!pendingImage)return;
+  // Hapus welcome kalau ada
+  let w=document.querySelector('.welcome'); if(w) w.remove();
   let panggilanBaru=cekPanggilan(t);
   let j=jamSiki();
   allChat.push({me:1,text:t,jam:j,img:pendingImage||null}); simpan();
   if(!pendingImage) chat.innerHTML+=`<div class="msg me">${buatLink(t)}<span class="jam">${j}</span></div>`;
   let kirimImage=pendingImage; pendingImage=null; input.value=''; chat.scrollTop=9999;
-  let id='l'+Date.now(); chat.innerHTML+=`<div class="msg ai" id="${id}">...</div>`;
+  let id='l'+Date.now(); chat.innerHTML+=`<div class="msg ai" id="${id}">Mengetik...</div>`; chat.scrollTop=9999;
   try{
-    // FIX INGAT OBROLAN: kirim 20 chat terakhir biar King inget!
     let history = allChat.slice(-20).map(c=>({ role: c.me ? 'user' : 'assistant', content: c.text }));
     let r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({msg:t,nama:userNama,image:kirimImage,panggilanBaru:panggilanBaru,history:history})});
     let d=await r.json(); let reply=d.reply||'Gagal, coba lagi.';
     if(d.namaBaru){userNama=d.namaBaru;localStorage.setItem('nama',d.namaBaru);}
     let j2=jamSiki(); document.getElementById(id).innerHTML=buatLink(reply)+`<span class="jam">${j2}</span>`;
     allChat.push({me:0,text:reply,jam:j2}); simpan(); chat.scrollTop=9999;
-  }catch{ document.getElementById(id).innerHTML='Error, cek API Key di Vercel.' }
+  }catch{ document.getElementById(id).innerHTML='Terjadi kesalahan. Periksa API Key di Vercel.' }
 };
 </script>
 </body>
