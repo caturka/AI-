@@ -94,7 +94,28 @@ function hapusChat(){if(confirm('Hapus semua chat?')){allChat=[];localStorage.re
 function toggleGelap(){let a=document.getElementById('app');a.classList.toggle('gelap');localStorage.setItem('gelap',a.classList.contains('gelap')?'1':'0')}
 function cekNama(t){let m=t.toLowerCase().match(/panggil\s+(aku|ak)\s+([a-z ]+?)(?:\s+(aja|dong|ya))?\s*$/);if(m){let n=m[2].trim();if(n){nama=n.split(' ').map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');localStorage.setItem('nama',nama);return nama}}return null}
 document.getElementById('plusBtn').onclick=()=>document.getElementById('file').click();
-document.getElementById('file').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{pending=r.result;chat.innerHTML+=`<div class="msg me"><img src="${pending}"></div>`;input.value='Jelaskan foto ini!'};r.readAsDataURL(f)};
+// KOMPRES FOTO - BEN ENTENG, GAK GAGAL!
+document.getElementById('file').onchange=e=>{
+  let f=e.target.files[0];if(!f)return;
+  let r=new FileReader();
+  r.onload=()=>{
+    let img=new Image();
+    img.onload=()=>{
+      let c=document.createElement('canvas');
+      let max=800, w=img.width, h=img.height;
+      if(w>max){h=h*max/w;w=max}
+      if(h>max){w=w*max/h;h=max}
+      c.width=w;c.height=h;
+      c.getContext('2d').drawImage(img,0,0,w,h);
+      pending=c.toDataURL('image/jpeg',0.7);
+      chat.innerHTML+=`<div class="msg me"><img src="${pending}"></div>`;
+      input.value='Jelaskan foto ini!';
+      chat.scrollTop=9999;
+    };
+    img.src=r.result;
+  };
+  r.readAsDataURL(f);
+};
 document.getElementById('form').onsubmit=async e=>{
 e.preventDefault();let t=input.value.trim();if(!t&&!pending)return;
 let w=document.getElementById('welcome');if(w)w.remove();
