@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>👑 King AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:#E2E8F0;display:flex;justify-content:center;align-items:center;min-height:100dvh;padding:12px}
+.app{width:100%;max-width:400px;height:92dvh;max-height:680px;background:#F8FAFC;display:flex;flex-direction:column;border-radius:28px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.15)}
+header{padding:18px;text-align:center;background:#FFFFFF;color:#0F172A;cursor:pointer;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #E2E8F0}
+header b{font-size:20px;font-weight:600;letter-spacing:-0.3px}
+header .tombol{font-size:18px;cursor:pointer;background:none;border:none}
+#chat{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:18px;background:linear-gradient(rgba(248,250,252,0.55),rgba(248,250,252,0.55)),url('bg.jpg') center/cover no-repeat}
+.msg{max-width:90%;font-family:'Inter',system-ui,sans-serif;font-size:15.5px;line-height:1.65;letter-spacing:-0.1px;white-space:pre-wrap;word-break:break-word}
+.me{background:#2563EB;color:#fff;margin-left:auto;padding:12px 16px;border-radius:18px}
+.ai{background:transparent;color:#0F172A;padding:2px 4px}
+.msg img{width:100%;border-radius:12px;margin-top:8px}
+.msg a{color:#2563EB;font-weight:500}
+.jam{display:block;font-size:11px;opacity:0.6;margin-top:6px;text-align:right;font-weight:400}
+.ai .jam{text-align:left}
+#form{display:flex;gap:8px;padding:12px;background:#F8FAFC;align-items:center}
+input{flex:1;border:1px solid #E2E8F0;border-radius:22px;padding:11px 16px;outline:none;background:#fff;font-size:15px;min-width:0;font-family:'Inter',sans-serif}
+.icon{width:42px;height:42px;min-width:42px;border-radius:50%;border:1px solid #E2E8F0;background:#fff;font-size:20px;cursor:pointer}
+#send{width:42px;height:42px;min-width:42px;border-radius:50%;background:#2563EB;color:#fff;border:none;font-size:18px;cursor:pointer}
+.app.gelap{background:#0F172A}
+.app.gelap header{background:#1E293B;color:#fff;border-color:#334155}
+.app.gelap #chat{background:linear-gradient(rgba(15,23,42,0.65),rgba(15,23,42,0.65)),url('bg.jpg') center/cover no-repeat}
+.app.gelap .ai{background:transparent;color:#fff}
+.app.gelap .me{background:#3B82F6;color:#fff}
+.app.gelap #form{background:#0F172A}
+.app.gelap input{background:#1E293B;color:#fff;border-color:#334155}
+.app.gelap .icon{background:#1E293B;color:#fff;border-color:#334155}
+.app.gelap #send{background:#3B82F6;color:#fff}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<header><b onclick="toggleOwner()">👑 King AI</b><span><button class="tombol" onclick="toggleGelap()" title="Mode Gelap">🌙</button> <button class="tombol" onclick="hapusChat()" title="Hapus Chat">🗑️</button> <span onclick="toggleOwner()" style="font-size:13px">Owner ▾</span></span></header>
+<div id="ownerBox" style="margin:12px 16px 0;padding:12px;background:#fff;border:1px solid #E2E8F0;border-radius:16px;display:none">
+<b style="font-size:14px">👑 Catur K.A - Owner</b><br><br>
+<b style="font-size:13px;color:#2563EB">📸 Instagram:</b><br>
+<a href="https://instagram.com/bangcats.id" target="_blank" style="color:#2563EB;font-weight:600">@bangcats.id</a><br>
+<a href="https://instagram.com/__kerass" target="_blank" style="color:#2563EB;font-weight:600">@__kerass</a><br><br>
+<b style="font-size:13px;color:#2563EB">💳 SeaBank:</b><br>
+<a href="SeaBank://" style="color:#2563EB;font-weight:600">901171568613</a> - Catur Kurnia Adi<br><br>
+<button onclick="salinRek()" style="padding:8px 12px;border:none;border-radius:10px;background:#2563EB;color:#fff;cursor:pointer">Salin Rekening</button>
+<a href="SeaBank://" style="padding:8px 12px;border-radius:10px;background:#E2E8F0;color:#000;text-decoration:none;font-size:13px;display:inline-block">Buka SeaBank →</a>
+</div>
+<div id="chat"></div>
+<form id="form">
+<button type="button" class="icon" id="plusBtn">+</button><input type="file" id="file" accept="image/*" hidden>
+<input id="input" placeholder="Tulis pesan..." autocomplete="off"><button id="send" type="submit">↑</button></form>
+</div>
+<script>
+const chat=document.getElementById('chat'),input=document.getElementById('input');
+let userNama='Bos',allChat=[];
+try{allChat=JSON.parse(localStorage.getItem('k')||'[]')}catch(e){allChat=[]}
+if(localStorage.getItem('gelap')==='1'){document.getElementById('app').classList.add('gelap')}
+loadChat();
+function jamSiki(){let d=new Date();return d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}
+function buatLink(text){
+  if(!text) return '';
+  return text
+    .replace(/@([a-zA-Z0-9_.]+)/g, '<a href="https://instagram.com/$1" target="_blank">@$1</a>')
+    .replace(/901171568613/g, '<a href="seabank://">901171568613</a>');
+}
+function loadChat(){chat.innerHTML=allChat.length?allChat.map(c=>`<div class="msg ${c.me?'me':'ai'}">${buatLink(c.text)}<span class="jam">${c.jam||''}</span></div>`).join(''):`<div class="msg ai">Halo Bos.<span class="jam">${jamSiki()}</span></div>`;chat.scrollTop=9999}
+function simpan(){try{localStorage.setItem('k',JSON.stringify(allChat))}catch(e){}}
+function toggleOwner(){let b=document.getElementById('ownerBox');b.style.display=b.style.display==='none'?'block':'none'}
+function salinRek(){navigator.clipboard.writeText('901171568613');alert('Berhasil disalin!')}
+function hapusChat(){if(confirm('Hapus semua chat?')){allChat=[];localStorage.removeItem('k');loadChat()}}
+function toggleGelap(){let a=document.getElementById('app');a.classList.toggle('gelap');localStorage.setItem('gelap',a.classList.contains('gelap')?'1':'0')}
+document.getElementById('plusBtn').onclick=()=>document.getElementById('file').click();
+document.getElementById('file').onchange=function(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(){chat.innerHTML+=`<div class="msg me"><img src="${r.result}"><br>Tolong lihat foto ini!</div>`;input.value='Tolong jelaskan foto ini!';document.getElementById('form').requestSubmit();};r.readAsDataURL(f);};
+document.getElementById('form').onsubmit=async e=>{e.preventDefault();let t=input.value.trim();if(!t)return;let j=jamSiki();allChat.push({me:1,text:t,jam:j});simpan();chat.innerHTML+=`<div class="msg me">${buatLink(t)}<span class="jam">${j}</span></div>`;input.value='';chat.scrollTop=9999;let id='l'+Date.now();chat.innerHTML+=`<div class="msg ai" id="${id}">...</div>`;try{let r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({msg:t,nama:userNama})});let d=await r.json();let reply=d.reply||'Gagal, coba lagi.';let j2=jamSiki();document.getElementById(id).innerHTML=buatLink(reply)+`<span class="jam">${j2}</span>`;allChat.push({me:0,text:reply,jam:j2});simpan();chat.scrollTop=9999;}catch{ document.getElementById(id).innerHTML='Error, cek API Key di Vercel.' }};
+</script>
+</body>
+</html>
