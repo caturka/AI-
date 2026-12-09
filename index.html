@@ -1,202 +1,120 @@
 <!DOCTYPE html>
-<html lang="id">
+<html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>King AI - Asisten Pribadi</title>
+<title>King AI</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#E8EBEF;--card:#FFFFFF;--text:#0F172A;--muted:#64748B;--line:#E2E8F0;--primary:#0F172A;--primary2:#1E293B;--bubble:#0F172A;--input:#F1F5F9}
-body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);display:flex;justify-content:center;align-items:center;min-height:100dvh;padding:12px}
-.app{width:100%;max-width:420px;height:92dvh;max-height:720px;background:var(--card);display:flex;flex-direction:column;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(15,23,42,.18);border:1px solid var(--line)}
-header{padding:16px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);background:#fff}
-.brand{display:flex;align-items:center;gap:10px;cursor:pointer}
-.logo{width:36px;height:36px;border-radius:10px;background:#0F172A;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;letter-spacing:-.5px}
-.brand-text b{display:block;font-size:16px;font-weight:700;letter-spacing:-.3px;line-height:1.1}
-.brand-text span{font-size:11px;color:var(--muted);font-weight:500;letter-spacing:.4px;text-transform:uppercase}
-.head-actions{display:flex;gap:4px;align-items:center}
-.head-btn{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;color:#334155}
-.head-btn:hover{background:#F8FAFC}
-.owner-btn{height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:12.5px;font-weight:600;color:#0F172A}
-#ownerBox{margin:12px 14px 0;padding:16px;background:#F8FAFC;border:1px solid var(--line);border-radius:14px;display:none}
-#ownerBox h3{font-size:14px;font-weight:700;margin-bottom:10px}
-#ownerBox label{font-size:11px;font-weight:700;color:#64748B;letter-spacing:.5px;text-transform:uppercase}
-#ownerBox a{color:#0F172A;font-weight:600;text-decoration:none;font-size:14px}
-#ownerBox .row{margin:6px 0 12px}
-.btn-row{display:flex;gap:8px}
-.btn{padding:9px 12px;border-radius:10px;border:none;cursor:pointer;font-size:13px;font-weight:600}
-.btn-dark{background:#0F172A;color:#fff}
-.btn-light{background:#E2E8F0;color:#0F172A;text-decoration:none}
-#chat{flex:1;overflow:auto;padding:18px 16px;display:flex;flex-direction:column;gap:16px;background:#fff}
-.welcome{padding:18px 0 4px;text-align:left}
-.welcome h2{font-size:20px;font-weight:700;letter-spacing:-.4px;line-height:1.3}
-.welcome p{font-size:13.5px;color:var(--muted);line-height:1.6;margin-top:6px}
-.chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.chip{padding:7px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:12.5px;font-weight:500;cursor:pointer;color:#334155}
-.chip:hover{background:#F8FAFC}
-.msg{max-width:88%;font-size:15px;line-height:1.65;letter-spacing:-.1px;white-space:pre-wrap;word-break:break-word}
-.me{background:#0F172A;color:#fff;margin-left:auto;padding:11px 14px;border-radius:16px;border-bottom-right-radius:4px}
-.ai{color:#0F172A;padding:2px 2px}
-.msg img{width:100%;border-radius:12px;margin-bottom:8px;display:block}
-.msg a{color:#0F172A;font-weight:600}
-.me a{color:#fff}
-.jam{display:block;font-size:11px;opacity:.55;margin-top:6px;text-align:right;font-weight:400}
-.ai .jam{text-align:left}
-#form{display:flex;gap:8px;padding:12px 14px;background:#fff;border-top:1px solid var(--line);align-items:flex-end}
-.input-wrap{flex:1;background:var(--input);border:1px solid var(--line);border-radius:16px;padding:8px 8px 8px 14px;display:flex;align-items:center;gap:6px}
-.input-wrap input{flex:1;border:none;outline:none;background:transparent;font-size:14.5px;font-family:'Inter',sans-serif;min-width:0;padding:6px 0}
-.icon-btn{width:34px;height:34px;min-width:34px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:18px;color:#334155}
-#send{width:42px;height:42px;min-width:42px;border-radius:12px;background:#0F172A;color:#fff;border:none;font-size:18px;cursor:pointer;font-weight:600}
-#send:disabled{opacity:.5}
-.hint{font-size:11px;color:var(--muted);text-align:center;padding:0 14px 10px;background:#fff}
-.app.gelap{background:#0F172A;border-color:#1E293B}
-.app.gelap header{background:#0F172A;border-color:#1E293B}
-.app.gelap .brand-text b{color:#fff}
-.app.gelap .head-btn,.app.gelap .owner-btn{background:#1E293B;border-color:#334155;color:#fff}
-.app.gelap #ownerBox{background:#1E293B;border-color:#334155;color:#fff}
-.app.gelap #ownerBox a{color:#fff}
-.app.gelap #ownerBox label{color:#94A3B8}
-.app.gelap #chat{background:#0F172A}
-.app.gelap .welcome h2{color:#fff}
-.app.gelap .welcome p{color:#94A3B8}
-.app.gelap .chip{background:#1E293B;border-color:#334155;color:#E2E8F0}
-.app.gelap .msg.ai{color:#F1F5F9}
-.app.gelap .me{background:#fff;color:#0F172A}
-.app.gelap .me a{color:#0F172A}
-.app.gelap #form{background:#0F172A;border-color:#1E293B}
-.app.gelap .input-wrap{background:#1E293B;border-color:#334155}
-.app.gelap .input-wrap input{color:#fff}
-.app.gelap .input-wrap input::placeholder{color:#94A3B8}
-.app.gelap .icon-btn{background:#1E293B;border-color:#334155;color:#fff}
-.app.gelap #send{background:#fff;color:#0F172A}
-.app.gelap .hint{background:#0F172A;color:#94A3B8}
-.app.gelap .logo{background:#fff;color:#0F172A}
-@media(max-width:480px){body{padding:0}.app{height:100dvh;max-height:none;border-radius:0;border:none}}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI','Söhne','Helvetica Neue',Arial,sans-serif;background:#0B141A;display:flex;justify-content:center;align-items:center;min-height:100dvh;padding:12px;-webkit-font-smoothing:antialiased}
+.app{width:100%;max-width:420px;height:92dvh;max-height:720px;background:#0B141A;display:flex;flex-direction:column;border-radius:24px;overflow:hidden}
+header{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;background:#202C33;color:#fff}
+header b{font-size:17px;font-weight:600;letter-spacing:-0.2px}
+header .tombol{font-size:16px;cursor:pointer;background:none;border:none;color:#fff}
+#chat{flex:1;overflow:auto;padding:16px 14px;display:flex;flex-direction:column;gap:12px;background:#0B141A}
+/* GAYA TEKS PERSIS META AI + GPT */
+.msg{max-width:88%;font-family:'Inter',-apple-system,'Söhne',system-ui,sans-serif;font-size:16px;font-weight:400;line-height:1.75;letter-spacing:-0.01em;white-space:pre-wrap;word-break:break-word;color:#E9EDEF;padding:11px 13px;border-radius:14px}
+.me{background:#005C4B;color:#fff;margin-left:auto;border-top-right-radius:4px}
+.ai{background:#202C33;color:#E9EDEF;border-top-left-radius:4px}
+/* GAYA DALAM BALASAN - PERSIS GPT */
+.msg strong,.msg b{font-weight:600;color:#fff}
+.msg h3{font-size:16px;font-weight:600;margin:10px 0 4px;color:#fff;line-height:1.4}
+.msg p{margin:0 0 8px}
+.msg ul,.msg ol{margin:6px 0 10px 18px;line-height:1.7}
+.msg li{margin-bottom:4px}
+.msg code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;background:#2A3942;padding:2px 6px;border-radius:6px;color:#E9EDEF}
+.msg pre{background:#111B21;padding:12px;border-radius:10px;overflow:auto;margin:8px 0}
+.msg pre code{background:none;padding:0;font-size:13.5px;line-height:1.6}
+.msg a{color:#53BDEB;font-weight:500;text-decoration:none}
+.msg img{width:100%;border-radius:10px;margin-bottom:8px;display:block}
+.jam{display:block;font-size:11px;opacity:0.55;margin-top:6px;text-align:right;font-weight:400;color:#AEBAC1}
+#form{display:flex;gap:8px;padding:10px;background:#202C33;align-items:center}
+input{flex:1;border:none;border-radius:24px;padding:12px 16px;outline:none;background:#2A3942;color:#fff;font-size:16px;font-family:'Inter',sans-serif;min-width:0}
+input::placeholder{color:#8696A0}
+.icon{width:42px;height:42px;min-width:42px;border-radius:50%;border:none;background:#2A3942;color:#AEBAC1;font-size:20px;cursor:pointer}
+#send{width:42px;height:42px;min-width:42px;border-radius:50%;background:#00A884;color:#fff;border:none;font-size:18px;cursor:pointer}
 </style>
 </head>
 <body>
 <div class="app" id="app">
-<header>
-<div class="brand" onclick="toggleOwner()">
-<div class="logo">K</div>
-<div class="brand-text"><b>King AI</b><span>Asisten Pribadi</span></div>
+<header><b onclick="toggleOwner()">King AI</b><span><button class="tombol" onclick="toggleGelap()">🌙</button> <button class="tombol" onclick="hapusChat()">🗑️</button> <span onclick="toggleOwner()" style="font-size:13px">Owner ▾</span></span></header>
+<div id="ownerBox" style="margin:12px 14px 0;padding:14px;background:#202C33;border-radius:14px;display:none;color:#E9EDEF;font-size:14px;line-height:1.7">
+<b>Owner — Catur K.A</b><br>
+<a href="https://instagram.com/bangcats.id" target="_blank" style="color:#53BDEB;font-weight:600">@bangcats.id</a><br>
+<a href="https://instagram.com/__kerass" target="_blank" style="color:#53BDEB;font-weight:600">@__kerass</a><br>
+<a href="SeaBank://" style="color:#53BDEB;font-weight:600">901171568613</a> — Catur Kurnia Adi<br>
+<button onclick="salinRek()" style="margin-top:8px;padding:8px 12px;border:none;border-radius:10px;background:#00A884;color:#fff;cursor:pointer;font-weight:600">Salin Rekening</button>
 </div>
-<div class="head-actions">
-<button class="head-btn" onclick="toggleGelap()" title="Mode Gelap">◐</button>
-<button class="head-btn" onclick="hapusChat()" title="Hapus Chat">⌫</button>
-<button class="owner-btn" onclick="toggleOwner()">Owner ▾</button>
-</div>
-</header>
-
-<div id="ownerBox">
-<h3>Owner</h3>
-<label>Nama</label><div class="row"><b style="font-size:15px">Catur K.A — Catur Kurnia Adi</b></div>
-<label>Instagram</label>
-<div class="row"><a href="https://instagram.com/bangcats.id" target="_blank">@bangcats.id</a><br><a href="https://instagram.com/__kerass" target="_blank">@__kerass</a></div>
-<label>SeaBank</label>
-<div class="row"><a href="SeaBank://">901171568613</a> <span style="color:#64748B;font-size:13px">— Catur Kurnia Adi</span></div>
-<div class="btn-row">
-<button class="btn btn-dark" onclick="salinRek()">Salin Rekening</button>
-<a class="btn btn-light" href="SeaBank://">Buka SeaBank</a>
-</div>
-</div>
-
 <div id="chat"></div>
-<div class="hint">King AI dapat membuat kesalahan. Periksa informasi penting.</div>
 <form id="form">
-<div class="input-wrap">
-<button type="button" class="icon-btn" id="plusBtn" title="Kirim Foto">+</button>
-<input id="input" placeholder="Tanyakan sesuatu..." autocomplete="off">
+<button type="button" class="icon" id="plusBtn">+</button><input type="file" id="file" accept="image/*" hidden>
+<input id="input" placeholder="Ketik pesan..." autocomplete="off"><button id="send" type="submit">↑</button></form>
 </div>
-<input type="file" id="file" accept="image/*" hidden>
-<button id="send" type="submit">↑</button>
-</form>
-</div>
-
 <script>
 const chat=document.getElementById('chat'),input=document.getElementById('input');
 let userNama=localStorage.getItem('nama')||'Bos';
-let allChat=[];
-let pendingImage=null;
+let allChat=[];let pendingImage=null;
 try{allChat=JSON.parse(localStorage.getItem('k')||'[]')}catch(e){allChat=[]}
-if(localStorage.getItem('gelap')==='1'){document.getElementById('app').classList.add('gelap')}
 loadChat();
-function jamSiki(){let d=new Date();return d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}
-function buatLink(text){
+function jamSiki(){return new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}
+// GAYA TEKS PERSIS GPT: ubah **tebal**, - list, ```kode``` jadi HTML rapi
+function formatGPT(text){
   if(!text) return '';
-  return text.replace(/@([a-zA-Z0-9_.]+)/g, '<a href="https://instagram.com/$1" target="_blank">@$1</a>').replace(/901171568613/g, '<a href="seabank://">901171568613</a>');
+  let t=text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  // Kode blok ```...```
+  t=t.replace(/```([\s\S]*?)```/g,'<pre><code>$1</code></pre>');
+  // Bold **...**
+  t=t.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+  // Inline code `...`
+  t=t.replace(/`([^`]+)`/g,'<code>$1</code>');
+  // Judul ### ...
+  t=t.replace(/^###\s*(.+)$/gm,'<h3>$1</h3>');
+  t=t.replace(/^##\s*(.+)$/gm,'<h3>$1</h3>');
+  // List - / • 
+  t=t.replace(/^(?:-|\*|•)\s+(.+)$/gm,'<li>$1</li>');
+  t=t.replace(/(<li>.*<\/li>\n?)+/g,function(m){return '<ul>'+m+'</ul>'});
+  // Link IG
+  t=t.replace(/@([a-zA-Z0-9_.]+)/g,'<a href="https://instagram.com/$1" target="_blank">@$1</a>');
+  return t;
 }
+function buatLink(text){return formatGPT(text)}
 function loadChat(){
-  if(!allChat.length){
-    chat.innerHTML=`<div class="welcome"><h2>Halo, ${userNama}.<br>Apa yang bisa saya bantu?</h2><p>Saya King AI. Saya bisa membantu menjawab pertanyaan, menulis, menjelaskan foto, memberi saran, dan menemani diskusi Anda.</p><div class="chip-row"><span class="chip" onclick="isiChip('Jelaskan tentang dirimu')">Tentang King AI</span><span class="chip" onclick="isiChip('Buatkan motivasi untuk hari ini')">Motivasi hari ini</span><span class="chip" onclick="isiChip('Bantu saya belajar hal baru')">Belajar hal baru</span></div></div>`;
-    return;
-  }
-  chat.innerHTML=allChat.map(c=>`<div class="msg ${c.me?'me':'ai'}">${c.img?`<img src="${c.img}">`:''}${buatLink(c.text)}<span class="jam">${c.jam||''}</span></div>`).join('');
+  chat.innerHTML=allChat.length?allChat.map(c=>`<div class="msg ${c.me?'me':'ai'}">${c.img?`<img src="${c.img}"><br>`:''}${c.me?buatLink(c.text):formatGPT(c.text)}<span class="jam">${c.jam||''}</span></div>`).join(''):`<div class="msg ai">Halo, ${userNama}. Ada yang bisa saya bantu?<span class="jam">${jamSiki()}</span></div>`;
   chat.scrollTop=9999;
 }
-function isiChip(t){ input.value=t; document.getElementById('form').requestSubmit(); }
 function simpan(){try{localStorage.setItem('k',JSON.stringify(allChat))}catch(e){}}
 function toggleOwner(){let b=document.getElementById('ownerBox');b.style.display=b.style.display==='none'?'block':'none'}
 function salinRek(){navigator.clipboard.writeText('901171568613');alert('Berhasil disalin!')}
 function hapusChat(){if(confirm('Hapus semua chat?')){allChat=[];localStorage.removeItem('k');loadChat()}}
-function toggleGelap(){let a=document.getElementById('app');a.classList.toggle('gelap');localStorage.setItem('gelap',a.classList.contains('gelap')?'1':'0')}
+function toggleGelap(){alert('Wes mode WA dark!')}
 function ambilPanggilan(t){
   let l=t.toLowerCase().trim();
-  let m=l.match(/panggil\s+(aku|ak|gue|gw|aq)\s+([a-zA-Z\s]+?)(?:\s+(aja|dong|ya|lah|terus|lagi|mulai\s+sekarang))?\s*$/);
-  if(m){
-    let namaBaru=m[2].trim().replace(/\s+(aja|dong|ya|lah)$/,'').trim();
-    if(namaBaru && namaBaru.length<=20 && !['aku','ak','dong','ya','aja'].includes(namaBaru)){
-      return namaBaru.split(' ').map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(' ');
-    }
-  }
+  let m=l.match(/panggil\s+(aku|ak|gue|gw|aq)\s+([a-zA-Z\s]+?)(?:\s+(aja|dong|ya|lah|terus|lagi))?\s*$/);
+  if(m){let n=m[2].trim();if(n&&n.length<=20){return n.split(' ').map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(' ')}}
   return null;
 }
-function cekPanggilan(t){
-  let p=ambilPanggilan(t);
-  if(p){ userNama=p; localStorage.setItem('nama',p); return p; }
-  return null;
-}
+function cekPanggilan(t){let p=ambilPanggilan(t);if(p){userNama=p;localStorage.setItem('nama',p);return p}return null}
 document.getElementById('plusBtn').onclick=()=>document.getElementById('file').click();
 document.getElementById('file').onchange=function(e){
-  let f=e.target.files[0];if(!f)return;
-  let r=new FileReader();
-  r.onload=function(){
-    let img=new Image();
-    img.onload=function(){
-      let canvas=document.createElement('canvas');
-      let max=1024; let w=img.width, h=img.height;
-      if(w>max||h>max){ let ratio=Math.min(max/w, max/h); w=Math.floor(w*ratio); h=Math.floor(h*ratio); }
-      canvas.width=w; canvas.height=h;
-      canvas.getContext('2d').drawImage(img,0,0,w,h);
-      pendingImage=canvas.toDataURL('image/jpeg',0.7);
-      chat.innerHTML+=`<div class="msg me"><img src="${pendingImage}"><br>Tolong lihat foto ini!</div>`;
-      input.value='Tolong jelaskan foto ini secara detail!';
-      input.focus(); chat.scrollTop=9999;
-    };
-    img.src=r.result;
-  };
-  r.readAsDataURL(f);
+  let f=e.target.files[0];if(!f)return;let r=new FileReader();
+  r.onload=function(){let img=new Image();img.onload=function(){let c=document.createElement('canvas');let max=1024;let w=img.width,h=img.height;if(w>max||h>max){let ra=Math.min(max/w,max/h);w=Math.floor(w*ra);h=Math.floor(h*ra)}c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);pendingImage=c.toDataURL('image/jpeg',0.7);chat.innerHTML+=`<div class="msg me"><img src="${pendingImage}"><br>Tolong lihat foto ini!</div>`;input.value='Tolong jelaskan foto ini secara detail!';input.focus();chat.scrollTop=9999};img.src=r.result};r.readAsDataURL(f);
 };
 document.getElementById('form').onsubmit=async e=>{
-  e.preventDefault();
-  let t=input.value.trim();if(!t&&!pendingImage)return;
-  // Hapus welcome kalau ada
-  let w=document.querySelector('.welcome'); if(w) w.remove();
-  let panggilanBaru=cekPanggilan(t);
-  let j=jamSiki();
-  allChat.push({me:1,text:t,jam:j,img:pendingImage||null}); simpan();
-  if(!pendingImage) chat.innerHTML+=`<div class="msg me">${buatLink(t)}<span class="jam">${j}</span></div>`;
-  let kirimImage=pendingImage; pendingImage=null; input.value=''; chat.scrollTop=9999;
-  let id='l'+Date.now(); chat.innerHTML+=`<div class="msg ai" id="${id}">Mengetik...</div>`; chat.scrollTop=9999;
+  e.preventDefault();let t=input.value.trim();if(!t&&!pendingImage)return;
+  let panggilanBaru=cekPanggilan(t);let j=jamSiki();
+  allChat.push({me:1,text:t,jam:j,img:pendingImage||null});simpan();
+  if(!pendingImage)chat.innerHTML+=`<div class="msg me">${buatLink(t)}<span class="jam">${j}</span></div>`;
+  let kirimImage=pendingImage;pendingImage=null;input.value='';chat.scrollTop=9999;
+  let id='l'+Date.now();chat.innerHTML+=`<div class="msg ai" id="${id}">...</div>`;chat.scrollTop=9999;
   try{
-    let history = allChat.slice(-20).map(c=>({ role: c.me ? 'user' : 'assistant', content: c.text }));
+    let history=allChat.slice(-20).map(c=>({role:c.me?'user':'assistant',content:c.text}));
     let r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({msg:t,nama:userNama,image:kirimImage,panggilanBaru:panggilanBaru,history:history})});
-    let d=await r.json(); let reply=d.reply||'Gagal, coba lagi.';
-    if(d.namaBaru){userNama=d.namaBaru;localStorage.setItem('nama',d.namaBaru);}
-    let j2=jamSiki(); document.getElementById(id).innerHTML=buatLink(reply)+`<span class="jam">${j2}</span>`;
-    allChat.push({me:0,text:reply,jam:j2}); simpan(); chat.scrollTop=9999;
-  }catch{ document.getElementById(id).innerHTML='Terjadi kesalahan. Periksa API Key di Vercel.' }
+    let d=await r.json();let reply=d.reply||'Gagal, coba lagi.';
+    if(d.namaBaru){userNama=d.namaBaru;localStorage.setItem('nama',d.namaBaru)}
+    let j2=jamSiki();document.getElementById(id).innerHTML=formatGPT(reply)+`<span class="jam">${j2}</span>`;
+    allChat.push({me:0,text:reply,jam:j2});simpan();chat.scrollTop=9999;
+  }catch{document.getElementById(id).innerHTML='Error, cek API Key.'}
 };
 </script>
 </body>
