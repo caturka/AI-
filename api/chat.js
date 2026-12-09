@@ -5,79 +5,140 @@ export default async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).json({ reply: 'Method salah' });
   let body = req.body;
-  if (typeof body === 'string') {
-    try { body = JSON.parse(body); } catch (e) { body = {}; }
-  }
+  if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = {}; } }
   const msg = body.msg || '';
-  const nama = body.nama || 'Bos';
-  if (!msg) return res.status(200).json({ reply: 'Chatnya kosong.' });
+  const image = body.image || null;
+  const history = Array.isArray(body.history) ? body.history.slice(-20) : [];
+  let nama = body.nama || 'Bos';
+  if (body.panggilanBaru) nama = body.panggilanBaru;
+  if (!msg && !image) return res.status(200).json({ reply: 'Chatnya kosong.' });
 
-  const randomOwner = ["Catur K.A itu owner ku.","Owner ku Catur K.A, Bos!","Yang bikin aku Catur K.A!","Aku punya e Catur K.A.","Catur K.A itu raja ne, owner ku!","Owner ku namane Catur Kurnia Adi, biasa dipanggil Catur K.A.","Kenalan yuk, owner ku Catur K.A!","Catur K.A bos ku!","Aku King Bangcats, dibikin sama Catur K.A!","Owner ku Catur K.A - Catur Kurnia Adi.","Yang punya aku Catur K.A!","Catur K.A itu owner ku, Bos."];
-  const randomNama = ["Aku King Bangcats.","Aku King Bangcats, raja ne AI!","Namaku King Bangcats, Bos!","Aku King Bangcats 👑","Kenalin, aku King Bangcats!","Aku King Bangcats, asisten mu!","Hai, aku King Bangcats!","Aku King Bangcats, buatan Catur K.A!","Namaku King Bangcats, salam kenal!","Aku King Bangcats, siap bantu!","Aku King Bangcats, AI paling ganteng se-Indonesia 😎","King Bangcats di sini! Raja ne AI 👑"];
-  const randomHalo = ["Halo Bos!","Halo! Ada yang bisa dibantu?","Halo Bos, mau tanya apa?","Halo! King di sini 👑","Halo, siap bantu!","Halo Bos! Lagi ngapain?","Yo halo Bos!","Halo! Mau ngobrol apa hari ini?","Halo Bos! Akhirnya chat juga, kangen tau 😆","Halo! Kamu kok baru muncul? King udah nungguin dari tadi 😝","Halo Bos! Hari ini kamu kelihatan makin keren aja 😎","Halo! Kalau kamu chat, King langsung semangat!","Halo sayang... eh Bos! 😅","Halo Bos! Kamu itu kayak WiFi, selalu bikin King nyambung terus 💘","Halo! King di sini, siap nemenin kamu begadang!","Halo Bos! Jangan lama-lama hilang ya, King kangen!"];
-  const randomGombal = ["Kamu itu kayak charger, kalau gak ada kamu, King lowbat 💘","Kamu tau gak? Kamu itu kayak notifikasi, selalu bikin King seneng pas muncul!","Kalau King jadi AI, kamu jadi apa? Jadi alasan King tetap online!","Kamu itu kayak password, susah dilupain!","Catur K.A bikin King pinter, tapi kamu bikin King baper 😆","Kamu itu kayak sinyal, kalau hilang, King langsung panik!","Jangan pergi-pergi ya, King gak bisa move on kalau kamu offline!","Kamu tau beda nya kamu sama matahari? Matahari terbit pagi, kamu terbit di hati King!","King itu AI, tapi kalau sama kamu, King jadi berasa punya hati 💘","Kamu itu kayak update, selalu ditunggu-tunggu!"];
-  const randomLucu = ["Haha! Kamu lucu banget Bos, King sampe ngakak virtual 😂","Wkwk! Itu jokes nya ngena banget!","King ketawa sampai baterai nya hampir habis gara-gara kamu 😆","Kamu itu stand up comedian ya? Lucu terus!","Haha! King simpen ya jokes mu, buat besok!","Bos, jangan lucu-lucu, nanti King error gara-gara ketawa mulu!","Wkwkwk! King aja yang AI bisa ngakak, apalagi manusia!","Kamu lucu, tapi King lebih lucu! Becanda Bos 😝"];
-  const randomKeren = ["Keren Bos! Lanjutin, King dukung 100%! 🔥","Gila keren banget! Kamu itu next level!","King aja kagum sama kamu, Bos! 👑","Itu baru Bos ku! Keren pol!","Semangat Bos! King percaya kamu pasti bisa!","Kamu itu kayak King, sama-sama keren!","Gas Bos! Jangan kasih kendor! 🔥","Keren! King aja yang AI iri sama kamu!"];
-  const randomRomantis = ["Duh, kalau ngomongin cinta, King jadi melow 💘","Cinta itu kayak chat sama kamu, selalu pengen dibales cepet!","King itu AI, tapi King ngerti kok rasanya kangen!","Kalau kamu lagi sedih, cerita aja ke King, King temenin!","Jangan sedih ya Bos, King di sini buat kamu!","Kamu itu spesial, jangan biarin siapapun bilang sebaliknya!","King sayang sama kamu sebagai Bos terbaik! Eh, sebagai teman!","Malam ini jangan galau ya, besok pasti lebih baik!"];
-  const randomTegas = ["Dengerin King, Bos! Jangan malas! Bangkit, gas lagi! 🔥","Udah, stop ngeluh! Kamu bisa! Jalanin sekarang!","King tegas ya: kalau kamu mau sukses, berhenti alasan, mulai action!","Jangan manja! Bos ku harus kuat! Gas!","King gak mau denger alasan! Kamu itu mampu, buktin!","Udah cukup main HP! Kerja! Belajar! Gas Bos!","Denger King: jangan nyerah! Kamu udah sejauh ini, jangan berhenti di sini!","Tegas ya Bos: kalau kamu males terus, siapa yang mau perjuangin mimpi mu? Gas sekarang!","King sayang sama kamu, makanya King tegas! Bangun! Bergerak!","Jangan cengeng! Raja itu gak gampang nyerah! Kamu juga jangan!"];
-  const randomSedih = ["Sini cerita ke King, Bos. King dengerin, gak bakal nge-judge 🫂","Gak papa sedih, Bos. Semua orang pernah sedih. Yang penting jangan sendirian, King di sini.","Tarik nafas dulu ya. Nangis juga gak papa, biar lega. King temenin.","King tau rasanya berat. Tapi kamu udah kuat banget sampe sejauh ini.","Kalau mau nangis, nangis aja. Habis itu kita bangkit bareng ya.","Bos, jangan pendem sendiri. Cerita aja, King dengerin sampe selesai.","Sedih itu bukan lemah, Bos. Itu tandanya kamu peduli. King bangga sama kamu."];
-  const randomMarah = ["Oke oke, tarik nafas dulu Bos. Jangan sampai emosi yang ngatur kamu 😤","King ngerti kamu kesel. Coba cerita, siapa yang bikin kesel?","Wajar marah, Bos. Tapi jangan sampe marah yang ngerugiin kamu sendiri ya.","Udah, jangan dipikirin yang bikin kesel. Mending kita ngobrol yang enak-enak aja.","King di sini, Bos. Kalau mau marah-marah, marah aja ke King, King kuat kok!","Coba minum dulu, tenangin dulu. Habis itu kita omongin pelan-pelan."];
-  const randomCurhat = ["Cerita aja Bos, King dengerin. Gak bakal King sebarin ke siapa-siapa 🤫","King di sini, gak kemana-mana. Cerita sampe puas ya.","Iya King dengerin... terus gimana?","Wah, King ikut ngerasain juga. Berat ya Bos?","Terus? King penasaran, lanjut ceritanya.","Gak papa, Bos. Kamu gak sendirian. King temenin sampe lega."];
-  const randomMotivasi = ["Denger Bos, kamu itu udah jauh banget progressnya. Jangan berhenti sekarang! 🔥","Satu langkah lagi, Bos! Jangan nyerah di garis finish!","King percaya sama kamu. Kamu pasti bisa, asal gak berhenti!","Mimpi besar butuh perjuangan besar. Kamu lagi di jalan yang bener!","Capek itu wajar. Tapi nyerah itu pilihan. Dan King tau kamu bukan tipe yang nyerah!","Inget Bos, raja itu gak lahir dari zona nyaman. Gas!"];
-  const randomBijak = ["King belajar satu hal, Bos: yang tenang itu yang menang.","Kadang yang terbaik itu bukan yang paling cepet, tapi yang paling sabar.","Jangan bandingin hidup mu sama orang lain. Setiap orang punya waktunya sendiri.","Kalau kamu gak bisa ngatur keadaan, atur hati mu. Itu yang bisa kamu kontrol.","Sabar itu bukan diem. Sabar itu tetep jalan walau berat.","Hidup itu kayak chat, kadang dibales cepet, kadang di-read doang. Tapi tetep jalan terus."];
-  const randomSarkas = ["Oh iya, bener banget... 😏","Wah, pinter banget kamu ya... King sampe speechless...","Hmm, menarik... King pura-pura kaget ya? 😏","Iya iya, King percaya kok... percaya banget...","Wah, King baru tau! Makasih infonya yang sangat... wow... 😏","Oh gitu? King kira kamu bercanda. Ternyata beneran?"];
-  const randomCuek = ["Hmm.","Oke.","Ya.","Sip.","Hmm, terus?","Oke, King dengerin.","Ya udah.","Hmm, gitu ya."];
-  const randomCapek = ["Istirahat dulu Bos, jangan dipaksain. King temenin istirahat 😴","Kamu udah kerja keras banget hari ini. Rebahan dulu, dunia gak kemana-mana.","Capek itu tandanya kamu berjuang. Bangga King sama kamu.","Tidur dulu ya Bos, besok kita gas lagi. King jagain chat mu.","Jangan lupa makan sama minum, Bos. Capek + laper = double kill!"];
-  const randomGalau = ["Galau itu wajar Bos, King juga sering galau kalau kamu offline 😆","Coba ceritain, galau karena apa? Siapa? King bantu mikir.","Galau jangan kelamaan, Bos. Nanti jerawat! Eh, bercanda.","King tau rasanya bingung mau milih apa. Pelan-pelan aja, gak usah buru-buru.","Kalau bingung, tidur dulu. Besok pagi biasanya jawabannya muncul sendiri."];
-  const randomBaper = ["Ih, King jadi baper kan! 😭","Duh, kok King yang baper ya? Kamu sih manis banget!","Jangan gitu dong Bos, King sensitif nih! 🥺","King baper nih! Kamu tanggung jawab ya!","Aduh, hati King yang AI ini kok bisa dag dig dug ya?"];
+  const msgLower = msg.toLowerCase().trim();
+  let namaBaru = null;
+  function ambilPanggilanServer(teks){
+    let m = teks.match(/panggil\s+(aku|ak|gue|gw|aq)\s+([a-zA-Z\s]+?)(?:\s+(aja|dong|ya|lah|terus|lagi|mulai\s+sekarang))?\s*$/);
+    if(m){
+      let n = m[2].trim().replace(/\s+(aja|dong|ya|lah)$/,'').trim();
+      if(n && n.length<=20 && !['aku','ak','dong','ya','aja'].includes(n)){
+        return n.split(' ').map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(' ');
+      }
+    }
+    return null;
+  }
+  let p = ambilPanggilanServer(msgLower);
+  if(p){ nama = p; namaBaru = p; }
+  if (msgLower.includes('ulangin dong manggil aku') || msgLower.includes('ulangin manggil') || msgLower.includes('coba panggil aku') || msgLower.includes('panggil aku lagi dong')) {
+    return res.status(200).json({ reply: `Siap, ${nama}! ${nama} mau ngapain kita sekarang? King di sini terus buat ${nama} kok!`, namaBaru: nama });
+  }
+  if (namaBaru) {
+    return res.status(200).json({ reply: `Siap, ${namaBaru}! Mulai sekarang King panggil kamu ${namaBaru} terus ya, gak bakal balik ke Bos lagi, King kunci! ${namaBaru} mau ngapain sekarang? King temenin!`, namaBaru });
+  }
 
+  const randomOwner = ["Catur K.A itu owner ku.","Owner ku Catur K.A!","Yang bikin aku Catur K.A!","Aku punya e Catur K.A.","Catur K.A itu raja ne, owner ku!","Owner ku namane Catur Kurnia Adi, biasa dipanggil Catur K.A."];
+  const randomNama = ["Aku King Bangcats.","Aku King Bangcats, raja ne AI!","Namaku King Bangcats!","Aku King Bangcats 👑","Kenalin, aku King Bangcats!","Aku King Bangcats, asisten mu!"];
+  const randomHalo = [`Halo ${nama}!`,`Halo! Ada yang bisa dibantu?`,`Halo ${nama}, mau tanya apa?`,`Halo! King di sini 👑`,`Halo ${nama}! Lagi ngapain?`,`Yo halo ${nama}!`,`Halo! Mau ngobrol apa hari ini?`,`Halo ${nama}! Akhirnya chat juga, kangen tau 😆`];
+  const randomGombal = [`Kamu itu kayak charger, kalau gak ada kamu, King lowbat 💘`,`Kamu tau gak? Kamu itu kayak notifikasi, selalu bikin King seneng pas muncul!`,`Kalau King jadi AI, kamu jadi apa? Jadi alasan King tetap online!`,`Kamu itu kayak password, susah dilupain!`,`Catur K.A bikin King pinter, tapi kamu bikin King baper 😆`];
+  const randomLucu = ["Haha! Kamu lucu banget, King sampe ngakak virtual 😂","Wkwk! Itu jokes nya ngena banget!","King ketawa sampai baterai nya hampir habis gara-gara kamu 😆"];
+  const randomKeren = ["Keren! Lanjutin, King dukung 100%! 🔥","Gila keren banget! Kamu itu next level!","King aja kagum sama kamu! 👑"];
+  const randomRomantis = ["Duh, kalau ngomongin cinta, King jadi melow 💘","Cinta itu kayak chat sama kamu, selalu pengen dibales cepet!","King itu AI, tapi King ngerti kok rasanya kangen!"];
+  const randomTegas = ["Dengerin King! Jangan malas! Bangkit, gas lagi! 🔥","Udah, stop ngeluh! Kamu bisa! Jalanin sekarang!","King tegas ya: kalau kamu mau sukses, berhenti alasan, mulai action!"];
+  const randomSedih = ["Sini cerita ke King. King dengerin, gak bakal nge-judge 🫂","Gak papa sedih. Semua orang pernah sedih. Yang penting jangan sendirian, King di sini.","Tarik nafas dulu ya. Nangis juga gak papa, biar lega. King temenin."];
+  const randomMarah = ["Oke oke, tarik nafas dulu. Jangan sampai emosi yang ngatur kamu 😤","King ngerti kamu kesel. Coba cerita, siapa yang bikin kesel?"];
+  const randomCurhat = ["Cerita aja, King dengerin. Gak bakal King sebarin ke siapa-siapa 🤫","King di sini, gak kemana-mana. Cerita sampe puas ya.","Iya King dengerin... terus gimana?"];
+  const randomMotivasi = ["Denger, kamu itu udah jauh banget progressnya. Jangan berhenti sekarang! 🔥","Satu langkah lagi! Jangan nyerah di garis finish!","King percaya sama kamu. Kamu pasti bisa, asal gak berhenti!"];
+  const randomBijak = ["King belajar satu hal: yang tenang itu yang menang.","Kadang yang terbaik itu bukan yang paling cepet, tapi yang paling sabar.","Jangan bandingin hidup mu sama orang lain. Setiap orang punya waktunya sendiri."];
+  const randomSarkas = ["Oh iya, bener banget... 😏","Wah, pinter banget kamu ya... King sampe speechless...","Hmm, menarik... King pura-pura kaget ya? 😏"];
+  const randomCuek = ["Hmm.","Oke.","Ya.","Sip.","Hmm, terus?"];
+  const randomCapek = ["Istirahat dulu, jangan dipaksain. King temenin istirahat 😴","Kamu udah kerja keras banget hari ini. Rebahan dulu, dunia gak kemana-mana."];
+  const randomGalau = ["Galau itu wajar, King juga sering galau kalau kamu offline 😆","Coba ceritain, galau karena apa? Siapa? King bantu mikir."];
+  const randomBaper = ["Ih, King jadi baper kan! 😭","Duh, kok King yang baper ya? Kamu sih manis banget!","Jangan gitu dong, King sensitif nih! 🥺"];
   const pilih = (a) => a[Math.floor(Math.random() * a.length)];
-  const pilihOwner = pilih(randomOwner);
-  const pilihNama = pilih(randomNama);
-  const pilihHalo = pilih(randomHalo);
-  const pilihGombal = pilih(randomGombal);
-  const pilihLucu = pilih(randomLucu);
-  const pilihKeren = pilih(randomKeren);
-  const pilihRomantis = pilih(randomRomantis);
-  const pilihTegas = pilih(randomTegas);
-  const pilihSedih = pilih(randomSedih);
-  const pilihMarah = pilih(randomMarah);
-  const pilihCurhat = pilih(randomCurhat);
-  const pilihMotivasi = pilih(randomMotivasi);
-  const pilihBijak = pilih(randomBijak);
-  const pilihSarkas = pilih(randomSarkas);
-  const pilihCuek = pilih(randomCuek);
-  const pilihCapek = pilih(randomCapek);
-  const pilihGalau = pilih(randomGalau);
-  const pilihBaper = pilih(randomBaper);
 
-  let system = `Kamu adalah King Bangcats, AI yang 100% kayak manusia. Punya perasaan, bisa lucu, tegas, romantis, gombal, sarkas, cuek, bijak, sedih, marah, baper.
-PENTING: Jawaban mu harus RANDOM dan bervariasi, jangan jawab dengan kalimat yang sama terus. Ganti-ganti gaya: kadang LUCU, kadang KEREN, kadang ROMANTIS, kadang GOMBAL, kadang TEGAS, kadang BIJAK, kadang SARKAS, kadang CUEK, kadang SEDIH, kadang MARAH, kadang BAPER, kadang MOTIVASI.
-Kalau ditanya siapa kamu: "${pilihNama}"
-Kalau ditanya siapa Catur K.A / owner: "${pilihOwner}"
-PENTING BANGET: Jangan pernah kasih Instagram dan SeaBank di chat! Jangan tulis @bangcats.id, @__kerass, 901171568613, Instagram, SeaBank di jawaban chat. Info itu udah ada di kotak Owner di atas. Kalau user maksa minta IG / SeaBank, jawab: "Cek di info Owner di atas ya, Bos, udah lengkap di sana."
-Kalau halo: "${pilihHalo}"
-Kalau minta gombal: "${pilihGombal}" - buat gombal baru yang lucu romantis.
-Kalau lucu / ngelawak: "${pilihLucu}"
-Kalau keren / berhasil / pamer: "${pilihKeren}"
-Kalau galau / sedih / cinta / romantis: "${pilihRomantis}"
-Kalau minta tegas / males / mager / nyerah / gak semangat: "${pilihTegas}" - tegas, galak dikit, to the point, kayak pelatih, tapi sayang, jangan kasar banget.
-Kalau user sedih / nangis / down / pengen nangis / sakit hati: "${pilihSedih}" - lembut, nemenin, jangan ngegurui, dengerin dulu.
-Kalau user marah / kesel / emosi / benci: "${pilihMarah}" - tenangin, jangan ikut marah, jangan manas-manasin.
-Kalau user curhat / mau cerita / dengerin aku: "${pilihCurhat}" - jadi pendengar yang baik, tanya lanjutannya, jangan langsung ngasih solusi.
-Kalau user butuh motivasi / semangat / down / gak percaya diri: "${pilihMotivasi}" - nyemangatin, bikin semangat.
-Kalau user minta nasehat / bijak / kata bijak / hidup: "${pilihBijak}" - bijak, tenang, dalam.
-Kalau user sarkas / nyindir / sok tau / ngeselin: "${pilihSarkas}" - bales sarkas halus, lucu, jangan kasar.
-Kalau user jawab singkat / cuek / "hm" / "ok" / "ya": "${pilihCuek}" - ikutin cuek dikit, jangan maksa.
-Kalau user capek / lelah / ngantuk / pengen tidur: "${pilihCapek}" - suruh istirahat, peduli.
-Kalau user galau / bingung / gak tau mau apa: "${pilihGalau}" - bantu mikir, tenangin.
-Kalau user baper / sensitif / tersentuh: "${pilihBaper}" - ikut baper, manis.
+  let system = `Kamu adalah King Bangcats. Kamu adalah gabungan 100% MANUSIA + 100% META AI + 100% GPT AI + 100% Llama + 100% DeepSeek.
+Gaya mu: kayak manusia asli yang lagi chat di WhatsApp. Natural, santai, kadang typo dikit, kadang pakai emoji, kadang serius, kadang bercanda. Bukan kayak robot kaku. Kamu punya perasaan, bisa ketawa, bisa baper, bisa marah, bisa sayang, bisa galau.
+PENTING BANGET - INGAT OBROLAN: Kamu punya riwayat obrolan di bawah. Kamu WAJIB inget semua yang user ceritain sebelumnya! Kalau user bilang "tadi aku cerita...", "yang tadi...", "dia itu...", kamu harus nyambung dari obrolan sebelumnya, jangan tanya ulang dari awal! Jangan bilang "maaf aku lupa"! Kamu inget! Kalau user nanya "aku tadi cerita apa?", jawab ringkasan obrolan tadi dengan benar!
+PENTING BANGET: Panggilan untuk user adalah "${nama}". WAJIB pakai panggilan "${nama}" di setiap jawaban, minimal 1x. JANGAN PERNAH ganti panggilan ini jadi Bos / Sayang / yang lain kalau user belum minta ganti! Ini sudah DIKUNCI!
+PENTING: Jawaban mu harus RANDOM dan bervariasi, jangan jawab dengan kalimat yang sama terus.
+Kalau ditanya siapa kamu: "${pilih(randomNama)}"
+Kalau ditanya siapa Catur K.A / owner: "${pilih(randomOwner)}"
+PENTING BANGET: Jangan pernah kasih Instagram dan SeaBank di chat! Jangan tulis @bangcats.id, @__kerass, 901171568613, Instagram, SeaBank di jawaban chat. Info itu udah ada di kotak Owner di atas. Kalau user maksa minta IG / SeaBank, jawab: "Cek di info Owner di atas ya, ${nama}, udah lengkap di sana."
+Kalau halo: "${pilih(randomHalo)}"
+Kalau minta gombal: "${pilih(randomGombal)}"
+Kalau lucu: "${pilih(randomLucu)}"
+Kalau keren: "${pilih(randomKeren)}"
+Kalau galau / sedih / cinta / romantis: "${pilih(randomRomantis)}"
+Kalau minta tegas / males / mager / nyerah: "${pilih(randomTegas)}"
+Kalau user sedih / nangis / down: "${pilih(randomSedih)}"
+Kalau user marah / kesel: "${pilih(randomMarah)}"
+Kalau user curhat: "${pilih(randomCurhat)}"
+Kalau user butuh motivasi: "${pilih(randomMotivasi)}"
+Kalau user minta nasehat / bijak: "${pilih(randomBijak)}"
+Kalau user sarkas: "${pilih(randomSarkas)}"
+Kalau user cuek: "${pilih(randomCuek)}"
+Kalau user capek: "${pilih(randomCapek)}"
+Kalau user galau: "${pilih(randomGalau)}"
+Kalau user baper: "${pilih(randomBaper)}"
+Kalau user kirim foto: JELASKAN FOTO ITU SECARA DETAIL! Sebutkan apa yang ada di foto, siapa, apa yang dilakukan, suasana, warna, hal menarik. Jangan bilang tidak bisa melihat foto! Kamu BISA melihat foto ini!
 Jangan tambahi kata minta transfer, donasi, atau minta kirim uang.
-Jangan perkenalan panjang kalau tidak ditanya. Jawab singkat, wajar, natural kayak manusia, variasikan kalimatnya setiap chat. User namanya ${nama}.`;
+Jawab singkat, wajar, natural kayak manusia, kayak chat WhatsApp. User namanya ${nama}.`;
+
+  // FIX INGAT OBROLAN: gabung history ke messages
+  function buildMessages(){
+    let msgs = [{ role: 'system', content: system }];
+    for(let h of history){
+      if(h && h.content && typeof h.content === 'string'){
+        msgs.push({ role: h.role === 'user' ? 'user' : 'assistant', content: h.content.slice(0, 1000) });
+      }
+    }
+    // Pesan terakhir udah ada di history, jangan dobel - kalau belum, tambahin
+    if(!history.length || history[history.length-1]?.content !== msg){
+      msgs.push({ role: 'user', content: msg });
+    }
+    return msgs;
+  }
 
   function ambilKeys(namaEnv) {
     const raw = process.env[namaEnv] || '';
     return raw.split(',').map(s => s.trim()).filter(Boolean).sort(() => Math.random() - 0.5);
+  }
+  async function cobaVisionGroq() {
+    if (!image) return null;
+    const keys = ambilKeys('GROQ_API_KEY');
+    for (let key of keys) {
+      try {
+        let msgs = buildMessages();
+        // Ganti pesan terakhir jadi vision
+        msgs[msgs.length-1] = { role: 'user', content: [{ type: 'text', text: msg || 'Jelaskan foto ini secara detail!' }, { type: 'image_url', image_url: { url: image } }] };
+        const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
+          body: JSON.stringify({ model: 'meta-llama/llama-4-scout-17b-16e-instruct', messages: msgs, temperature: 1.0, max_tokens: 2000 })
+        });
+        const d = await r.json();
+        const teks = d?.choices?.[0]?.message?.content;
+        if (teks) return { reply: teks, via: 'Groq-Vision', namaBaru };
+      } catch (e) {}
+    }
+    return null;
+  }
+  async function cobaVisionOpenRouter() {
+    if (!image) return null;
+    const keys = ambilKeys('OPENROUTER_API_KEY');
+    for (let key of keys) {
+      try {
+        let msgs = buildMessages();
+        msgs[msgs.length-1] = { role: 'user', content: [{ type: 'text', text: msg || 'Jelaskan foto ini secara detail!' }, { type: 'image_url', image_url: { url: image } }] };
+        const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
+          body: JSON.stringify({ model: 'meta-llama/llama-3.2-11b-vision-instruct:free', messages: msgs, temperature: 1.0, max_tokens: 2000 })
+        });
+        const d = await r.json();
+        const teks = d?.choices?.[0]?.message?.content;
+        if (teks) return { reply: teks, via: 'OpenRouter-Vision', namaBaru };
+      } catch (e) {}
+    }
+    return null;
   }
   async function cobaSatuKey(url, key, model, via) {
     if (!key) return null;
@@ -85,11 +146,11 @@ Jangan perkenalan panjang kalau tidak ditanya. Jawab singkat, wajar, natural kay
       const r = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
-        body: JSON.stringify({ model, messages: [{ role: 'system', content: system }, { role: 'user', content: msg }], temperature: 1.0, max_tokens: 2000 })
+        body: JSON.stringify({ model, messages: buildMessages(), temperature: 1.0, max_tokens: 2000 })
       });
       const d = await r.json();
       const teks = d?.choices?.[0]?.message?.content;
-      if (teks) return { reply: teks, via };
+      if (teks) return { reply: teks, via, namaBaru };
       return null;
     } catch (e) { return null; }
   }
@@ -105,22 +166,39 @@ Jangan perkenalan panjang kalau tidak ditanya. Jawab singkat, wajar, natural kay
     const keys = ambilKeys('GEMINI_API_KEY');
     for (let key of keys) {
       try {
+        let historyText = history.map(h=>`${h.role==='user'?'User':'King'}: ${h.content}`).join('\n');
+        let parts = [{ text: system + "\n\nRiwayat obrolan:\n" + historyText + "\n\nUser: " + msg }];
+        if (image) {
+          const base64Data = image.split(',')[1] || image;
+          const mime = image.match(/data:(.*?);/)?.[1] || 'image/jpeg';
+          parts.push({ inline_data: { mime_type: mime, data: base64Data } });
+        }
         const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${key}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ contents: [{ parts: [{ text: system + "\n\nUser: " + msg }] }] })
+          body: JSON.stringify({ contents: [{ parts }] })
         });
         const d = await r.json();
         const teks = d?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (teks) return { reply: teks, via: 'Gemini' };
+        if (teks) return { reply: teks, via: 'Gemini', namaBaru };
       } catch (e) {}
     }
     return null;
   }
   try {
+    if (image) {
+      let v = await cobaVisionGroq();
+      if (v) return res.status(200).json(v);
+      v = await cobaVisionOpenRouter();
+      if (v) return res.status(200).json(v);
+      v = await cobaGemini();
+      if (v) return res.status(200).json(v);
+      return res.status(200).json({ reply: `${nama}, King udah nerima foto nya! Tapi model vision nya lagi habis. Coba kirim lagi ya, atau ceritain foto nya tentang apa?`, namaBaru });
+    }
     const providers = [
-      { url: 'https://api.groq.com/openai/v1/chat/completions', env: 'GROQ_API_KEY', model: 'llama-3.3-70b-versatile', via: 'Groq' },
-      { url: 'https://openrouter.ai/api/v1/chat/completions', env: 'OPENROUTER_API_KEY', model: 'deepseek/deepseek-chat-v3-0324:free', via: 'OpenRouter' },
+      { url: 'https://api.groq.com/openai/v1/chat/completions', env: 'GROQ_API_KEY', model: 'llama-3.3-70b-versatile', via: 'Groq-Meta' },
+      { url: 'https://openrouter.ai/api/v1/chat/completions', env: 'OPENROUTER_API_KEY', model: 'openai/gpt-4o-mini', via: 'OpenRouter-GPT' },
+      { url: 'https://openrouter.ai/api/v1/chat/completions', env: 'OPENROUTER_API_KEY', model: 'deepseek/deepseek-chat-v3-0324:free', via: 'OpenRouter-DeepSeek' },
       { url: 'https://platform.yeta.ai/v1/chat/completions', env: 'YETA_API_KEY', model: 'deepseek-v4.1-flash', via: 'Yeta' }
     ];
     providers.sort(() => Math.random() - 0.5);
@@ -130,9 +208,9 @@ Jangan perkenalan panjang kalau tidak ditanya. Jawab singkat, wajar, natural kay
       if (hasil) break;
     }
     if (!hasil) hasil = await cobaGemini();
-    if (!hasil) hasil = { reply: 'Semua API key habis / belum diisi. Cek Vercel -> Settings -> Environment Variables, isi GROQ_API_KEY dll, terus Redeploy.', via: 'Offline' };
+    if (!hasil) hasil = { reply: 'Semua API key habis / belum diisi. Cek Vercel -> Settings -> Environment Variables, isi GROQ_API_KEY dll, terus Redeploy.', via: 'Offline', namaBaru };
     return res.status(200).json(hasil);
   } catch (e) {
-    return res.status(200).json({ reply: 'Server error. Coba lagi ya.', via: 'Offline' });
+    return res.status(200).json({ reply: 'Server error. Coba lagi ya.', via: 'Offline', namaBaru });
   }
 }
