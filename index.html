@@ -89,7 +89,7 @@ function load(){
 function simpan(){localStorage.setItem('k',JSON.stringify(allChat))}
 function toggleOwner(){let b=document.getElementById('ownerBox');b.style.display=b.style.display=='none'?'block':'none'}
 function salinRek(){navigator.clipboard.writeText('901171568613');alert('Berhasil disalin!')}
-function bukaSeabank(){window.location.href='seabank://home';setTimeout(()=>{window.location.href='https://play.google.com/store/apps/details?id=com.seabank.app'},800)}
+function bukaSeabank(){window.location.href='seabank://'}
 function hapusChat(){if(confirm('Hapus semua chat?')){allChat=[];localStorage.removeItem('k');load()}}
 function toggleGelap(){let a=document.getElementById('app');a.classList.toggle('gelap');localStorage.setItem('gelap',a.classList.contains('gelap')?'1':'0')}
 function cekNama(t){let m=t.toLowerCase().match(/panggil\s+(aku|ak)\s+([a-z ]+?)(?:\s+(aja|dong|ya))?\s*$/);if(m){let n=m[2].trim();if(n){nama=n.split(' ').map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');localStorage.setItem('nama',nama);return nama}}return null}
