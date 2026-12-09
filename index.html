@@ -10,7 +10,7 @@ body{font-family:system-ui,sans-serif;background:#E2E8F0;display:flex;justify-co
 .app{width:100%;max-width:400px;height:92dvh;background:#fff;display:flex;flex-direction:column;border-radius:20px;overflow:hidden}
 header{padding:16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;cursor:pointer;background:#fff}
 header b{font-size:18px}
-header button{border:1px solid #eee;background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer}
+header .tombol{font-size:18px;border:none;background:none;cursor:pointer;padding:4px 6px}
 #ownerBox{display:none;padding:14px;border-bottom:1px solid #eee;font-size:14px;line-height:1.8;background:#fff}
 #ownerBox a{color:#2563EB;font-weight:600;text-decoration:none}
 #chat{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:12px;background:#fff}
@@ -22,11 +22,10 @@ header button{border:1px solid #eee;background:#fff;border-radius:8px;padding:6p
 #form input{flex:1;border:1px solid #eee;border-radius:20px;padding:10px 14px;outline:none;min-width:0;background:#fff}
 #form button{width:40px;height:40px;border-radius:50%;border:1px solid #eee;background:#fff;cursor:pointer}
 #send{background:#2563EB!important;color:#fff!important;border:none!important}
-/* MODE GELAP */
 .app.gelap{background:#0F172A}
 .app.gelap header{background:#1E293B;border-color:#334155}
 .app.gelap header b{color:#fff}
-.app.gelap header button{background:#334155;border-color:#334155;color:#fff}
+.app.gelap header .tombol{color:#fff}
 .app.gelap #ownerBox{background:#1E293B;border-color:#334155;color:#fff}
 .app.gelap #ownerBox a{color:#60A5FA}
 .app.gelap #chat{background:#0F172A}
@@ -40,7 +39,7 @@ header button{border:1px solid #eee;background:#fff;border-radius:8px;padding:6p
 </head>
 <body>
 <div class="app" id="app">
-<header><b onclick="toggleOwner()">King AI ▾</b><span><button onclick="toggleGelap()">Mode</button> <button onclick="hapusChat()">Hapus</button></span></header>
+<header><b onclick="toggleOwner()">👑 King AI ▾</b><span><button class="tombol" onclick="toggleGelap()">🌙</button> <button class="tombol" onclick="hapusChat()">🗑️</button></span></header>
 <div id="ownerBox">
 <b>👑 Catur K.A - Owner</b><br>
 <a href="https://instagram.com/bangcats.id" target="_blank">@bangcats.id</a><br>
