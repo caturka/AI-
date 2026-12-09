@@ -8,25 +8,39 @@
 *{box-sizing:border-box;margin:0}
 body{font-family:system-ui,sans-serif;background:#E2E8F0;display:flex;justify-content:center;padding:12px}
 .app{width:100%;max-width:400px;height:92dvh;background:#fff;display:flex;flex-direction:column;border-radius:20px;overflow:hidden}
-header{padding:16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;cursor:pointer}
+header{padding:16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;cursor:pointer;background:#fff}
 header b{font-size:18px}
 header button{border:1px solid #eee;background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer}
-#ownerBox{display:none;padding:14px;border-bottom:1px solid #eee;font-size:14px;line-height:1.8}
+#ownerBox{display:none;padding:14px;border-bottom:1px solid #eee;font-size:14px;line-height:1.8;background:#fff}
 #ownerBox a{color:#2563EB;font-weight:600;text-decoration:none}
-#chat{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:12px}
+#chat{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:12px;background:#fff}
 .msg{max-width:85%;font-size:15px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
 .me{background:#2563EB;color:#fff;margin-left:auto;padding:10px 13px;border-radius:14px}
 .ai{color:#111;padding:2px}
 .msg img{width:100%;border-radius:10px}
-#form{display:flex;gap:8px;padding:10px;border-top:1px solid #eee}
-#form input{flex:1;border:1px solid #eee;border-radius:20px;padding:10px 14px;outline:none;min-width:0}
+#form{display:flex;gap:8px;padding:10px;border-top:1px solid #eee;background:#fff}
+#form input{flex:1;border:1px solid #eee;border-radius:20px;padding:10px 14px;outline:none;min-width:0;background:#fff}
 #form button{width:40px;height:40px;border-radius:50%;border:1px solid #eee;background:#fff;cursor:pointer}
 #send{background:#2563EB!important;color:#fff!important;border:none!important}
+/* MODE GELAP */
+.app.gelap{background:#0F172A}
+.app.gelap header{background:#1E293B;border-color:#334155}
+.app.gelap header b{color:#fff}
+.app.gelap header button{background:#334155;border-color:#334155;color:#fff}
+.app.gelap #ownerBox{background:#1E293B;border-color:#334155;color:#fff}
+.app.gelap #ownerBox a{color:#60A5FA}
+.app.gelap #chat{background:#0F172A}
+.app.gelap .ai{color:#fff}
+.app.gelap .me{background:#3B82F6}
+.app.gelap #form{background:#0F172A;border-color:#334155}
+.app.gelap #form input{background:#1E293B;border-color:#334155;color:#fff}
+.app.gelap #form button{background:#334155;border-color:#334155;color:#fff}
+.app.gelap #send{background:#3B82F6!important}
 </style>
 </head>
 <body>
-<div class="app">
-<header onclick="toggleOwner()"><b>King AI ▾</b><span><button onclick="event.stopPropagation();hapusChat()">Hapus</button></span></header>
+<div class="app" id="app">
+<header><b onclick="toggleOwner()">King AI ▾</b><span><button onclick="toggleGelap()">Mode</button> <button onclick="hapusChat()">Hapus</button></span></header>
 <div id="ownerBox">
 <b>👑 Catur K.A - Owner</b><br>
 <a href="https://instagram.com/bangcats.id" target="_blank">@bangcats.id</a><br>
@@ -46,12 +60,14 @@ header button{border:1px solid #eee;background:#fff;border-radius:8px;padding:6p
 const chat=document.getElementById('chat'),input=document.getElementById('input');
 let nama=localStorage.getItem('nama')||'Bos',allChat=[],pending=null;
 try{allChat=JSON.parse(localStorage.getItem('k')||'[]')}catch(e){}
+if(localStorage.getItem('gelap')==='1'){document.getElementById('app').classList.add('gelap')}
 load();
 function load(){chat.innerHTML=allChat.length?allChat.map(c=>`<div class="msg ${c.me?'me':'ai'}">${c.img?`<img src="${c.img}"><br>`:''}${c.text}</div>`).join(''):`<div class="msg ai">Halo ${nama}.</div>`;chat.scrollTop=9999}
 function simpan(){localStorage.setItem('k',JSON.stringify(allChat))}
 function toggleOwner(){let b=document.getElementById('ownerBox');b.style.display=b.style.display=='none'?'block':'none'}
 function salinRek(){navigator.clipboard.writeText('901171568613');alert('Berhasil disalin!')}
 function hapusChat(){if(confirm('Hapus semua chat?')){allChat=[];localStorage.removeItem('k');load()}}
+function toggleGelap(){let a=document.getElementById('app');a.classList.toggle('gelap');localStorage.setItem('gelap',a.classList.contains('gelap')?'1':'0')}
 function cekNama(t){let m=t.toLowerCase().match(/panggil\s+(aku|ak)\s+([a-z ]+?)(?:\s+(aja|dong|ya))?\s*$/);if(m){let n=m[2].trim();if(n){nama=n.split(' ').map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');localStorage.setItem('nama',nama);return nama}}return null}
 document.getElementById('plusBtn').onclick=()=>document.getElementById('file').click();
 document.getElementById('file').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{pending=r.result;chat.innerHTML+=`<div class="msg me"><img src="${pending}"></div>`;input.value='Jelaskan foto ini!'};r.readAsDataURL(f)};
