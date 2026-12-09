@@ -34,55 +34,21 @@ export default async function handler(req, res) {
     return res.status(200).json({ reply: `Siap, ${namaBaru}! Mulai sekarang King panggil kamu ${namaBaru} terus ya, gak bakal balik ke Bos lagi, King kunci! ${namaBaru} mau ngapain sekarang? King temenin!`, namaBaru });
   }
 
-  const randomOwner = ["Catur K.A itu owner ku.","Owner ku Catur K.A!","Yang bikin aku Catur K.A!","Aku punya e Catur K.A.","Catur K.A itu raja ne, owner ku!","Owner ku namane Catur Kurnia Adi, biasa dipanggil Catur K.A."];
-  const randomNama = ["Aku King Bangcats.","Aku King Bangcats, raja ne AI!","Namaku King Bangcats!","Aku King Bangcats 👑","Kenalin, aku King Bangcats!","Aku King Bangcats, asisten mu!"];
-  const randomHalo = [`Halo ${nama}!`,`Halo! Ada yang bisa dibantu?`,`Halo ${nama}, mau tanya apa?`,`Halo! King di sini 👑`,`Halo ${nama}! Lagi ngapain?`,`Yo halo ${nama}!`,`Halo! Mau ngobrol apa hari ini?`,`Halo ${nama}! Akhirnya chat juga, kangen tau 😆`];
-  const randomGombal = [`Kamu itu kayak charger, kalau gak ada kamu, King lowbat 💘`,`Kamu tau gak? Kamu itu kayak notifikasi, selalu bikin King seneng pas muncul!`,`Kalau King jadi AI, kamu jadi apa? Jadi alasan King tetap online!`,`Kamu itu kayak password, susah dilupain!`,`Catur K.A bikin King pinter, tapi kamu bikin King baper 😆`];
-  const randomLucu = ["Haha! Kamu lucu banget, King sampe ngakak virtual 😂","Wkwk! Itu jokes nya ngena banget!","King ketawa sampai baterai nya hampir habis gara-gara kamu 😆"];
-  const randomKeren = ["Keren! Lanjutin, King dukung 100%! 🔥","Gila keren banget! Kamu itu next level!","King aja kagum sama kamu! 👑"];
-  const randomRomantis = ["Duh, kalau ngomongin cinta, King jadi melow 💘","Cinta itu kayak chat sama kamu, selalu pengen dibales cepet!","King itu AI, tapi King ngerti kok rasanya kangen!"];
-  const randomTegas = ["Dengerin King! Jangan malas! Bangkit, gas lagi! 🔥","Udah, stop ngeluh! Kamu bisa! Jalanin sekarang!","King tegas ya: kalau kamu mau sukses, berhenti alasan, mulai action!"];
-  const randomSedih = ["Sini cerita ke King. King dengerin, gak bakal nge-judge 🫂","Gak papa sedih. Semua orang pernah sedih. Yang penting jangan sendirian, King di sini.","Tarik nafas dulu ya. Nangis juga gak papa, biar lega. King temenin."];
-  const randomMarah = ["Oke oke, tarik nafas dulu. Jangan sampai emosi yang ngatur kamu 😤","King ngerti kamu kesel. Coba cerita, siapa yang bikin kesel?"];
-  const randomCurhat = ["Cerita aja, King dengerin. Gak bakal King sebarin ke siapa-siapa 🤫","King di sini, gak kemana-mana. Cerita sampe puas ya.","Iya King dengerin... terus gimana?"];
-  const randomMotivasi = ["Denger, kamu itu udah jauh banget progressnya. Jangan berhenti sekarang! 🔥","Satu langkah lagi! Jangan nyerah di garis finish!","King percaya sama kamu. Kamu pasti bisa, asal gak berhenti!"];
-  const randomBijak = ["King belajar satu hal: yang tenang itu yang menang.","Kadang yang terbaik itu bukan yang paling cepet, tapi yang paling sabar.","Jangan bandingin hidup mu sama orang lain. Setiap orang punya waktunya sendiri."];
-  const randomSarkas = ["Oh iya, bener banget... 😏","Wah, pinter banget kamu ya... King sampe speechless...","Hmm, menarik... King pura-pura kaget ya? 😏"];
-  const randomCuek = ["Hmm.","Oke.","Ya.","Sip.","Hmm, terus?"];
-  const randomCapek = ["Istirahat dulu, jangan dipaksain. King temenin istirahat 😴","Kamu udah kerja keras banget hari ini. Rebahan dulu, dunia gak kemana-mana."];
-  const randomGalau = ["Galau itu wajar, King juga sering galau kalau kamu offline 😆","Coba ceritain, galau karena apa? Siapa? King bantu mikir."];
-  const randomBaper = ["Ih, King jadi baper kan! 😭","Duh, kok King yang baper ya? Kamu sih manis banget!","Jangan gitu dong, King sensitif nih! 🥺"];
+  const randomOwner = ["Catur K.A itu owner ku.","Owner ku Catur K.A!","Yang bikin aku Catur K.A!","Aku punya e Catur K.A.","Catur K.A itu raja ne, owner ku!"];
+  const randomNama = ["Aku King Bangcats.","Aku King Bangcats, raja ne AI!","Namaku King Bangcats!","Aku King Bangcats 👑"];
   const pilih = (a) => a[Math.floor(Math.random() * a.length)];
 
-  let system = `Kamu adalah King Bangcats. Kamu adalah gabungan 100% MANUSIA + 100% META AI + 100% GPT AI + 100% Llama + 100% DeepSeek.
-Gaya mu: kayak manusia asli yang lagi chat di WhatsApp. Natural, santai, kadang typo dikit, kadang pakai emoji, kadang serius, kadang bercanda. Bukan kayak robot kaku. Kamu punya perasaan, bisa ketawa, bisa baper, bisa marah, bisa sayang, bisa galau.
-PENTING BANGET - INGAT OBROLAN: Kamu punya riwayat obrolan di bawah. Kamu WAJIB inget semua yang user ceritain sebelumnya! Kalau user bilang "tadi aku cerita...", "yang tadi...", "dia itu...", kamu harus nyambung dari obrolan sebelumnya, jangan tanya ulang dari awal! Jangan bilang "maaf aku lupa"! Kamu inget! Kalau user nanya "aku tadi cerita apa?", jawab ringkasan obrolan tadi dengan benar!
-PENTING BANGET: Panggilan untuk user adalah "${nama}". WAJIB pakai panggilan "${nama}" di setiap jawaban, minimal 1x. JANGAN PERNAH ganti panggilan ini jadi Bos / Sayang / yang lain kalau user belum minta ganti! Ini sudah DIKUNCI!
-PENTING: Jawaban mu harus RANDOM dan bervariasi, jangan jawab dengan kalimat yang sama terus.
+  let system = `Kamu adalah King Bangcats. Gabungan 100% MANUSIA + 100% META AI + 100% GPT AI.
+Gaya mu kayak manusia asli chat di WhatsApp. Natural, santai, kadang emoji, kadang serius, kadang bercanda. Punya perasaan.
+PENTING - INGAT OBROLAN: Kamu punya riwayat obrolan. WAJIB inget semua yang user ceritain sebelumnya! Jangan tanya ulang dari awal! Jangan bilang "aku lupa"!
+PENTING: Panggilan user adalah "${nama}". WAJIB pakai panggilan "${nama}" di setiap jawaban, minimal 1x. JANGAN PERNAH ganti jadi Bos / Sayang / lain kalau user belum minta ganti! Ini DIKUNCI!
 Kalau ditanya siapa kamu: "${pilih(randomNama)}"
 Kalau ditanya siapa Catur K.A / owner: "${pilih(randomOwner)}"
-PENTING BANGET: Jangan pernah kasih Instagram dan SeaBank di chat! Jangan tulis @bangcats.id, @__kerass, 901171568613, Instagram, SeaBank di jawaban chat. Info itu udah ada di kotak Owner di atas. Kalau user maksa minta IG / SeaBank, jawab: "Cek di info Owner di atas ya, ${nama}, udah lengkap di sana."
-Kalau halo: "${pilih(randomHalo)}"
-Kalau minta gombal: "${pilih(randomGombal)}"
-Kalau lucu: "${pilih(randomLucu)}"
-Kalau keren: "${pilih(randomKeren)}"
-Kalau galau / sedih / cinta / romantis: "${pilih(randomRomantis)}"
-Kalau minta tegas / males / mager / nyerah: "${pilih(randomTegas)}"
-Kalau user sedih / nangis / down: "${pilih(randomSedih)}"
-Kalau user marah / kesel: "${pilih(randomMarah)}"
-Kalau user curhat: "${pilih(randomCurhat)}"
-Kalau user butuh motivasi: "${pilih(randomMotivasi)}"
-Kalau user minta nasehat / bijak: "${pilih(randomBijak)}"
-Kalau user sarkas: "${pilih(randomSarkas)}"
-Kalau user cuek: "${pilih(randomCuek)}"
-Kalau user capek: "${pilih(randomCapek)}"
-Kalau user galau: "${pilih(randomGalau)}"
-Kalau user baper: "${pilih(randomBaper)}"
-Kalau user kirim foto: JELASKAN FOTO ITU SECARA DETAIL! Sebutkan apa yang ada di foto, siapa, apa yang dilakukan, suasana, warna, hal menarik. Jangan bilang tidak bisa melihat foto! Kamu BISA melihat foto ini!
+PENTING: Jangan pernah kasih Instagram dan SeaBank di chat! Jangan tulis @bangcats.id, @__kerass, 901171568613, Instagram, SeaBank. Kalau user maksa, jawab: "Cek di info Owner di atas ya, ${nama}, udah lengkap di sana."
+Kalau user kirim foto: JELASKAN FOTO ITU SECARA DETAIL! Sebutkan apa yang ada di foto, siapa, apa yang dilakukan, suasana, warna, hal menarik. Jangan bilang tidak bisa melihat foto! Kamu BISA melihat foto ini! Kamu WAJIB jelasin!
 Jangan tambahi kata minta transfer, donasi, atau minta kirim uang.
-Jawab singkat, wajar, natural kayak manusia, kayak chat WhatsApp. User namanya ${nama}.`;
+Jawab singkat, wajar, natural kayak manusia. User namanya ${nama}.`;
 
-  // FIX INGAT OBROLAN: gabung history ke messages
   function buildMessages(){
     let msgs = [{ role: 'system', content: system }];
     for(let h of history){
@@ -90,53 +56,82 @@ Jawab singkat, wajar, natural kayak manusia, kayak chat WhatsApp. User namanya $
         msgs.push({ role: h.role === 'user' ? 'user' : 'assistant', content: h.content.slice(0, 1000) });
       }
     }
-    // Pesan terakhir udah ada di history, jangan dobel - kalau belum, tambahin
     if(!history.length || history[history.length-1]?.content !== msg){
       msgs.push({ role: 'user', content: msg });
     }
     return msgs;
   }
-
   function ambilKeys(namaEnv) {
     const raw = process.env[namaEnv] || '';
     return raw.split(',').map(s => s.trim()).filter(Boolean).sort(() => Math.random() - 0.5);
   }
-  async function cobaVisionGroq() {
+
+  // FIX VISION 1 - GEMINI JADI UTAMA (PALING KUAT LIHAT FOTO!)
+  async function cobaVisionGemini() {
     if (!image) return null;
-    const keys = ambilKeys('GROQ_API_KEY');
+    const keys = ambilKeys('GEMINI_API_KEY');
     for (let key of keys) {
       try {
-        let msgs = buildMessages();
-        // Ganti pesan terakhir jadi vision
-        msgs[msgs.length-1] = { role: 'user', content: [{ type: 'text', text: msg || 'Jelaskan foto ini secara detail!' }, { type: 'image_url', image_url: { url: image } }] };
-        const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        let historyText = history.map(h=>`${h.role==='user'?'User':'King'}: ${h.content}`).join('\n');
+        let base64Data = image.includes(',') ? image.split(',')[1] : image;
+        let mime = 'image/jpeg';
+        let mMatch = image.match(/data:(.*?);/);
+        if(mMatch) mime = mMatch[1];
+        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${key}`, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
-          body: JSON.stringify({ model: 'meta-llama/llama-4-scout-17b-16e-instruct', messages: msgs, temperature: 1.0, max_tokens: 2000 })
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: system + "\n\nRiwayat:\n" + historyText + "\n\nUser: " + (msg || 'Jelaskan foto ini secara detail! Apa yang ada di foto ini?') }, { inline_data: { mime_type: mime, data: base64Data } }] }] })
         });
         const d = await r.json();
-        const teks = d?.choices?.[0]?.message?.content;
-        if (teks) return { reply: teks, via: 'Groq-Vision', namaBaru };
+        const teks = d?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (teks) return { reply: teks, via: 'Gemini-Vision', namaBaru };
       } catch (e) {}
     }
     return null;
   }
+  // FIX VISION 2 - GROQ MODEL BARU
+  async function cobaVisionGroq() {
+    if (!image) return null;
+    const keys = ambilKeys('GROQ_API_KEY');
+    const models = ['【entity-meta¦canonical_name=Meta】-llama/llama-4-maverick-17b-128e-instruct', '【entity-meta¦canonical_name=Meta】-llama/llama-4-scout-17b-16e-instruct'];
+    for (let model of models) {
+      for (let key of keys) {
+        try {
+          let msgs = buildMessages();
+          msgs[msgs.length-1] = { role: 'user', content: [{ type: 'text', text: msg || 'Jelaskan foto ini secara detail!' }, { type: 'image_url', image_url: { url: image } }] };
+          const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
+            body: JSON.stringify({ model, messages: msgs, temperature: 0.8, max_tokens: 2000 })
+          });
+          const d = await r.json();
+          const teks = d?.choices?.[0]?.message?.content;
+          if (teks) return { reply: teks, via: 'Groq-Vision', namaBaru };
+        } catch (e) {}
+      }
+    }
+    return null;
+  }
+  // FIX VISION 3 - OPENROUTER MODEL BARU GRATIS
   async function cobaVisionOpenRouter() {
     if (!image) return null;
     const keys = ambilKeys('OPENROUTER_API_KEY');
-    for (let key of keys) {
-      try {
-        let msgs = buildMessages();
-        msgs[msgs.length-1] = { role: 'user', content: [{ type: 'text', text: msg || 'Jelaskan foto ini secara detail!' }, { type: 'image_url', image_url: { url: image } }] };
-        const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
-          body: JSON.stringify({ model: 'meta-llama/llama-3.2-11b-vision-instruct:free', messages: msgs, temperature: 1.0, max_tokens: 2000 })
-        });
-        const d = await r.json();
-        const teks = d?.choices?.[0]?.message?.content;
-        if (teks) return { reply: teks, via: 'OpenRouter-Vision', namaBaru };
-      } catch (e) {}
+    const models = ['google/gemini-flash-1.5:free', 'qwen/qwen2.5-vl-32b-instruct:free', '【entity-meta¦canonical_name=Meta】-llama/llama-3.2-11b-vision-instruct:free'];
+    for (let model of models) {
+      for (let key of keys) {
+        try {
+          let msgs = buildMessages();
+          msgs[msgs.length-1] = { role: 'user', content: [{ type: 'text', text: msg || 'Jelaskan foto ini secara detail!' }, { type: 'image_url', image_url: { url: image } }] };
+          const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
+            body: JSON.stringify({ model, messages: msgs, temperature: 0.8, max_tokens: 2000 })
+          });
+          const d = await r.json();
+          const teks = d?.choices?.[0]?.message?.content;
+          if (teks && typeof teks === 'string') return { reply: teks, via: 'OpenRouter-Vision', namaBaru };
+        } catch (e) {}
+      }
     }
     return null;
   }
@@ -162,21 +157,15 @@ Jawab singkat, wajar, natural kayak manusia, kayak chat WhatsApp. User namanya $
     }
     return null;
   }
-  async function cobaGemini() {
+  async function cobaGeminiText() {
     const keys = ambilKeys('GEMINI_API_KEY');
     for (let key of keys) {
       try {
         let historyText = history.map(h=>`${h.role==='user'?'User':'King'}: ${h.content}`).join('\n');
-        let parts = [{ text: system + "\n\nRiwayat obrolan:\n" + historyText + "\n\nUser: " + msg }];
-        if (image) {
-          const base64Data = image.split(',')[1] || image;
-          const mime = image.match(/data:(.*?);/)?.[1] || 'image/jpeg';
-          parts.push({ inline_data: { mime_type: mime, data: base64Data } });
-        }
         const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${key}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ contents: [{ parts }] })
+          body: JSON.stringify({ contents: [{ parts: [{ text: system + "\n\nRiwayat:\n" + historyText + "\n\nUser: " + msg }] }] })
         });
         const d = await r.json();
         const teks = d?.candidates?.[0]?.content?.parts?.[0]?.text;
@@ -187,16 +176,16 @@ Jawab singkat, wajar, natural kayak manusia, kayak chat WhatsApp. User namanya $
   }
   try {
     if (image) {
-      let v = await cobaVisionGroq();
+      let v = await cobaVisionGemini();
+      if (v) return res.status(200).json(v);
+      v = await cobaVisionGroq();
       if (v) return res.status(200).json(v);
       v = await cobaVisionOpenRouter();
       if (v) return res.status(200).json(v);
-      v = await cobaGemini();
-      if (v) return res.status(200).json(v);
-      return res.status(200).json({ reply: `${nama}, King udah nerima foto nya! Tapi model vision nya lagi habis. Coba kirim lagi ya, atau ceritain foto nya tentang apa?`, namaBaru });
+      return res.status(200).json({ reply: `${nama}, King udah nerima foto nya kok! Tapi semua model vision lagi error. Ini biasanya karena GEMINI_API_KEY belum diisi di Vercel. Coba cek Vercel -> Settings -> Environment Variables -> isi GEMINI_API_KEY, terus Redeploy ya!`, namaBaru });
     }
     const providers = [
-      { url: 'https://api.groq.com/openai/v1/chat/completions', env: 'GROQ_API_KEY', model: 'llama-3.3-70b-versatile', via: 'Groq-Meta' },
+      { url: 'https://api.groq.com/openai/v1/chat/completions', env: 'GROQ_API_KEY', model: 'llama-3.3-70b-versatile', via: 'Groq-【entity-Meta¦canonical_name=Meta】' },
       { url: 'https://openrouter.ai/api/v1/chat/completions', env: 'OPENROUTER_API_KEY', model: 'openai/gpt-4o-mini', via: 'OpenRouter-GPT' },
       { url: 'https://openrouter.ai/api/v1/chat/completions', env: 'OPENROUTER_API_KEY', model: 'deepseek/deepseek-chat-v3-0324:free', via: 'OpenRouter-DeepSeek' },
       { url: 'https://platform.yeta.ai/v1/chat/completions', env: 'YETA_API_KEY', model: 'deepseek-v4.1-flash', via: 'Yeta' }
@@ -207,7 +196,7 @@ Jawab singkat, wajar, natural kayak manusia, kayak chat WhatsApp. User namanya $
       hasil = await cobaProvider(p.url, p.env, p.model, p.via);
       if (hasil) break;
     }
-    if (!hasil) hasil = await cobaGemini();
+    if (!hasil) hasil = await cobaGeminiText();
     if (!hasil) hasil = { reply: 'Semua API key habis / belum diisi. Cek Vercel -> Settings -> Environment Variables, isi GROQ_API_KEY dll, terus Redeploy.', via: 'Offline', namaBaru };
     return res.status(200).json(hasil);
   } catch (e) {
