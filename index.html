@@ -11,6 +11,7 @@ body{font-family:system-ui,sans-serif;background:#E2E8F0;display:flex;justify-co
 header{padding:16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;cursor:pointer;background:#fff}
 header b{font-size:18px}
 header .tombol{font-size:18px;border:none;background:none;cursor:pointer;padding:4px 6px}
+#jam{font-size:13px;color:#666;font-weight:600}
 #ownerBox{display:none;padding:14px;border-bottom:1px solid #eee;font-size:14px;line-height:1.8;background:#fff}
 #ownerBox a{color:#2563EB;font-weight:600;text-decoration:none}
 #chat{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:12px;background:#fff}
@@ -18,6 +19,7 @@ header .tombol{font-size:18px;border:none;background:none;cursor:pointer;padding
 .me{background:#2563EB;color:#fff;margin-left:auto;padding:10px 13px;border-radius:14px}
 .ai{color:#111;padding:2px}
 .msg img{width:100%;border-radius:10px}
+.jamChat{font-size:11px;opacity:.6;margin-top:4px;display:block}
 #form{display:flex;gap:8px;padding:10px;border-top:1px solid #eee;background:#fff}
 #form input{flex:1;border:1px solid #eee;border-radius:20px;padding:10px 14px;outline:none;min-width:0;background:#fff}
 #form button{width:40px;height:40px;border-radius:50%;border:1px solid #eee;background:#fff;cursor:pointer}
@@ -26,6 +28,7 @@ header .tombol{font-size:18px;border:none;background:none;cursor:pointer;padding
 .app.gelap header{background:#1E293B;border-color:#334155}
 .app.gelap header b{color:#fff}
 .app.gelap header .tombol{color:#fff}
+.app.gelap #jam{color:#94A3B8}
 .app.gelap #ownerBox{background:#1E293B;border-color:#334155;color:#fff}
 .app.gelap #ownerBox a{color:#60A5FA}
 .app.gelap #chat{background:#0F172A}
@@ -39,7 +42,7 @@ header .tombol{font-size:18px;border:none;background:none;cursor:pointer;padding
 </head>
 <body>
 <div class="app" id="app">
-<header><b onclick="toggleOwner()">👑 King AI ▾</b><span><button class="tombol" onclick="toggleGelap()">🌙</button> <button class="tombol" onclick="hapusChat()">🗑️</button></span></header>
+<header><b onclick="toggleOwner()">👑 King AI ▾</b><span><span id="jam">--:--</span> <button class="tombol" onclick="toggleGelap()">🌙</button> <button class="tombol" onclick="hapusChat()">🗑️</button></span></header>
 <div id="ownerBox">
 <b>👑 Catur K.A - Owner</b><br>
 <a href="https://instagram.com/bangcats.id" target="_blank">@bangcats.id</a><br>
@@ -60,8 +63,14 @@ const chat=document.getElementById('chat'),input=document.getElementById('input'
 let nama=localStorage.getItem('nama')||'Bos',allChat=[],pending=null;
 try{allChat=JSON.parse(localStorage.getItem('k')||'[]')}catch(e){}
 if(localStorage.getItem('gelap')==='1'){document.getElementById('app').classList.add('gelap')}
+function updateJam(){let d=new Date();let j=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');document.getElementById('jam').innerText=j;return j}
+updateJam();setInterval(updateJam,1000);
 load();
-function load(){chat.innerHTML=allChat.length?allChat.map(c=>`<div class="msg ${c.me?'me':'ai'}">${c.img?`<img src="${c.img}"><br>`:''}${c.text}</div>`).join(''):`<div class="msg ai">Halo ${nama}.</div>`;chat.scrollTop=9999}
+function load(){
+  if(!allChat.length){chat.innerHTML=`<div class="msg ai" id="welcome">Halo ${nama}.<span class="jamChat">${updateJam()}</span></div>`;return}
+  chat.innerHTML=allChat.map(c=>`<div class="msg ${c.me?'me':'ai'}">${c.img?`<img src="${c.img}"><br>`:''}${c.text}<span class="jamChat">${c.jam||''}</span></div>`).join('');
+  chat.scrollTop=9999;
+}
 function simpan(){localStorage.setItem('k',JSON.stringify(allChat))}
 function toggleOwner(){let b=document.getElementById('ownerBox');b.style.display=b.style.display=='none'?'block':'none'}
 function salinRek(){navigator.clipboard.writeText('901171568613');alert('Berhasil disalin!')}
@@ -72,8 +81,10 @@ document.getElementById('plusBtn').onclick=()=>document.getElementById('file').c
 document.getElementById('file').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{pending=r.result;chat.innerHTML+=`<div class="msg me"><img src="${pending}"></div>`;input.value='Jelaskan foto ini!'};r.readAsDataURL(f)};
 document.getElementById('form').onsubmit=async e=>{
 e.preventDefault();let t=input.value.trim();if(!t&&!pending)return;
-let baru=cekNama(t);allChat.push({me:1,text:t,img:pending});simpan();
-if(!pending)chat.innerHTML+=`<div class="msg me">${t}</div>`;
+let w=document.getElementById('welcome');if(w)w.remove();
+let jamNow=updateJam();
+let baru=cekNama(t);allChat.push({me:1,text:t,img:pending,jam:jamNow});simpan();
+if(!pending)chat.innerHTML+=`<div class="msg me">${t}<span class="jamChat">${jamNow}</span></div>`;
 let img=pending;pending=null;input.value='';chat.scrollTop=9999;
 let id='l'+Date.now();chat.innerHTML+=`<div class="msg ai" id="${id}">...</div>`;
 try{
@@ -81,7 +92,8 @@ let history=allChat.slice(-20).map(c=>({role:c.me?'user':'assistant',content:c.t
 let r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({msg:t,nama:nama,image:img,panggilanBaru:baru,history:history})});
 let d=await r.json();let reply=d.reply||'Gagal.';
 if(d.namaBaru){nama=d.namaBaru;localStorage.setItem('nama',nama)}
-document.getElementById(id).innerText=reply;allChat.push({me:0,text:reply});simpan();chat.scrollTop=9999;
+let jamBalas=updateJam();
+document.getElementById(id).innerHTML=reply+`<span class="jamChat">${jamBalas}</span>`;allChat.push({me:0,text:reply,jam:jamBalas});simpan();chat.scrollTop=9999;
 }catch{document.getElementById(id).innerText='Error, cek API Key.'}
 };
 </script>
